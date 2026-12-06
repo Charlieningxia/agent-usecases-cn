@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 Claude 查你的邮箱：一个上午找回被忘掉的 $213.49 · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">省钱账单 · 评分 76 · 状态：部分已到账（$64.99 已到账；其余 $148.50 仅已找到、未确认到账）</div><h1>让 Claude 查你的邮箱：一个上午找回被忘掉的 $213.49</h1><div class="meta">作者/出处：Max Carter<br>原文：<a href="https://medium.com/@maxcarterwrites/i-asked-claude-to-find-money-i-forgot-i-had-ba3607903fee" rel="nofollow noopener">https://medium.com/@maxcarterwrites/i-asked-claude-to-find-money-i-forgot-i-had-ba3607903fee</a><br>日期：2026-11-19 · 工具：Claude<br>成本：Claude 订阅成本原文未给出 · 耗时：邮箱搜索约 40 分钟 + 一下午追讨</div><h2>速览卡</h2>
+<ul>
+<li>分类：省钱账单</li>
+<li>结果：Claude 帮作者在自己邮箱里找到被忘掉的 $213.49——礼品卡两张 $71.50、未到账退款 $64.99、夹克退货店内积分 $37、2023 年路由器押金 $40</li>
+<li>状态：$64.99 已到账（追讨后 4 天到账）；其余 $148.50 仅已找到、未确认到账/兑付</li>
+<li>成本：Claude 订阅成本原文未给出</li>
+<li>耗时：搜索约 40 分钟 + 一下午追讨</li>
+<li>工具：Claude</li>
+</ul>
+<h2>一句话</h2>
+<p>不用接邮箱、不用给登录——让 Claude 先告诉你去邮箱里搜什么词，自己翻出来、去敏后粘贴给它制表，一个上午找回被忘掉的 $213.49。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>先问 Claude：常被遗忘的钱都藏在哪（礼品卡、店内积分、退款、押金、多付的账单），每一种该在邮箱里搜什么词。Claude 给出搜索词：“Gift card”“eGift”“Store credit”“return processed”“Refund”“cancelled”“Deposit”，还提醒查可能多付的账单。</li>
+<li>作者自己翻邮箱（约 40 分钟），按搜索词找到相关邮件，去掉姓名、订单号、账号等敏感信息后粘贴给 Claude。</li>
+<li>让 Claude 制表：每笔钱是什么、金额、日期、有无过期日、怎么领。过期日一栏最有用——其中一张店内积分 9 周后就过期。</li>
+<li>对着一年卡账单逐笔核对退款：让 Claude 找出“承诺过但一直没到账的退款”。一笔 6 月取消的订单 $64.99，取消邮件说 3–5 天退款，实际一直没退。</li>
+<li>当天下午追讨，$64.99 在 4 天后到账。2023 年退还路由器的 $40 押金，一封邮件解决。</li>
+<li>作者自查纠正一处误算：Claude 把一张 3 月已用掉的 $25 礼品卡也计入了总额，原因是邮件只写了卡刚到手时的面值，Claude 不知道它已被用掉。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>找到 $213.49：两张礼品卡 $71.50（其中一张 $43.50 在垃圾邮件里躺了 11 个月）、未到账退款 $64.99、夹克退货店内积分 $37、路由器押金 $40。</li>
+<li>状态分段：$64.99 已到账；其余 $148.50 只确认“找到了”，未确认是否已兑付/到账。</li>
+<li>作者自承：Claude 误算过一张 $25 已用礼品卡，靠作者自己记起来才纠正。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>以下三条为原文逐字给出的提示词（去敏做法为原文要求）：</p>
+<blockquote>
+<p>「List the places people usually forget money is owed to them: gift cards, store credit, refunds, deposits, overpayments. For each one, tell me what I should search my email for.」</p>
+<p>（先让 Claude 列出“钱常被忘在哪”及对应的邮箱搜索词）</p>
+</blockquote>
+<blockquote>
+<p>「Here are the emails I found, with my name and order numbers removed. Make me a table: what it is, the amount, the date, whether it has an expiry date, and what I need to do to claim it.」</p>
+<p>（把去敏后的邮件粘贴给 Claude，让它制表，重点看过期日一栏）</p>
+</blockquote>
+<blockquote>
+<p>「Show me every refund I was promised that never arrived.」</p>
+<p>（给它一年的卡账单 + 自己记得的取消/退货订单，逐笔核对哪笔退款承诺过却没到账）</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<p>MissingMoney.com（美国各州无人认领财产统一查询）只适用于美国读者，国内没有对应入口，不要照搬。国内可复用的部分是同一套“先列清单、再翻邮箱/账单、最后制表追讨”的流程：翻支付宝/微信账单里的退款、电商平台未提现的余额与过期红包、话费/宽带押金、视频会员重复扣费；礼品卡/储值卡主要在电商与连锁品牌 App 里查。同样原则：不接邮箱、不给登录，自己翻、去敏后再粘贴。</p>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>Claude 看不到你花掉的部分</strong>：它只知道邮件到达那天的面值，已用掉的礼品卡它无法察觉，制表后必须自己逐笔核对是否已用。</li>
+<li><strong>只确认“找到”，不等于钱已到手</strong>：$213.49 里只有 $64.99 确认到账，其余三笔（礼品卡 $71.50、店内积分 $37、押金 $40）原文未确认是否已兑付/到账；礼品卡还可能已过期。</li>
+<li><strong>账单多付的检查落空过</strong>：作者按 Claude 的建议查了手机与宽带账单，两处余额都是零——有用的是“第一次知道去哪查”，不是每次都有钱。</li>
+<li><strong>不接邮箱是优点也是上限</strong>：全程不接邮箱、不给登录，隐私安全，但 Claude 无法自己查余额、无法代领、无法搜政府无人认领数据库；找到之后追讨、领钱都得自己来。</li>
+<li><strong>作者引流披露</strong>：文内两次引流其个人产品——The Tally 通讯（beehiiv，免费领 10 条提示词、每周一单）与 Gumroad $7《Tally Check》及文末《The Tally System》（未标价）；本文数字与方法来自作者原文，产品本身未经本站验证。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://medium.com/@maxcarterwrites/i-asked-claude-to-find-money-i-forgot-i-had-ba3607903fee</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

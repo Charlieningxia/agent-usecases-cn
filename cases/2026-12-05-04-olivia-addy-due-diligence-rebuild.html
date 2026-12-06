@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体替你重建拖了 8 周的流程：4 小时做完，10 分钟跑通原来几天做不完的步骤 · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">省时间行政 · 评分 70 · 状态：已实现（作者自述，未经审计）</div><h1>让智能体替你重建拖了 8 周的流程：4 小时做完，10 分钟跑通原来几天做不完的步骤</h1><div class="meta">作者/出处：Olivia Addy<br>原文：<a href="https://perchnotes.substack.com/p/eight-weeks-of-putting-it-off-four" rel="nofollow noopener">https://perchnotes.substack.com/p/eight-weeks-of-putting-it-off-four</a><br>日期：2026-10-21 · 工具：Claude Cowork<br>成本：Claude 订阅费用原文未给出 · 耗时：约 4 小时（分两天；其间作者还穿插做了别的工作）</div><h2>速览卡</h2>
+<ul>
+<li>分类：省时间行政</li>
+<li>结果：拖延 8 周的资助对象尽职调查流程重建，约 4 小时完成；新流程约 10 分钟完成过去几天都做不完的步骤；配套技能打包成可分享的插件；SOP 与 Asana 项目同步更新</li>
+<li>状态：已实现（作者自述，未经审计）</li>
+<li>成本：Claude 订阅费用原文未给出</li>
+<li>耗时：约 4 小时（分两天）</li>
+<li>工具：Claude Cowork（作者注：Cowork 现已并入 Claude，由 Claude 自行决定用聊天还是 Cowork；Claude Code 是另一产品，作者尚未试用）</li>
+</ul>
+<h2>一句话</h2>
+<p>一个枯燥又重要、拖了 8 周没人愿意碰的资助审核流程，作者把它连同研讨会笔记一起交给 Claude，约 4 小时后流程、SOP、Asana 项目全更新完了。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>交代任务：把几个月前看过的一场相关研讨会笔记贴给 Claude，说想改进 Open Wing Alliance 资助项目里的尽职调查流程——这件事她每周都往后推，已拖了约 8 周。</li>
+<li>一步一步来：Claude 先给了一份很长的改进计划，作者要求一次只做一步（作者自述这是关键技巧：AI 习惯一次性输出大段文字，拆步才跟得上）。</li>
+<li>让 Claude 看现有流程：Claude 已接 Google Drive 和 Asana，能看到现有流程；两人一起定出适合这个资助项目的新流程——其中一步要按资助对象所在地的语言调研机构，作者本人不会那些语言，Claude 能做。</li>
+<li>把重复步骤做成技能：Claude 为流程中的步骤创建了若干技能（skill，即带指令的长提示词，输入 / + 技能名即可调用）；作者发现技能存在她个人 Claude 账户里、同事用不了，于是让 Claude 把措辞改成不绑定个人，并打包成一个可分享的插件文件。</li>
+<li>实测新流程：用新流程跑了一遍，约 10 分钟完成过去几天都做不完的步骤；作者做了少量调整。</li>
+<li>写进 SOP：让 Claude 把新流程写成 SOP，并入团队的 Grants-SOP 共享文档；Claude 建议用建议模式改，作者同意，但实际操作中建议块太大、不好预览，她基本是先接受再审阅（作者自述：下次会要求用黄色高亮标出新增内容）。</li>
+<li>更新 Asana：午饭后搁置，第二天回来先让 Claude 总结进度，再按它列出的改动更新资助周期 Asana 项目；新增自定义字段“Claude Added or Edited”，凡 Claude 改过的地方都打上标记，方便复核。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>拖延约 8 周的流程重建约 4 小时完成：新流程 + SOP + Asana 项目全部更新（已实现，作者自述，未经审计）。</li>
+<li>新流程约 10 分钟完成过去“几天都做不完”的步骤——但“几天”这个基线未量化（作者只说此前几天都做不完，没给具体小时数），省时倍数无法精确计算。</li>
+<li>技能打包成可分享的插件，同事可安装使用（已实现，作者自述）。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖未给出提示词原文，以下是按作者步骤反推的指令结构（结构还原，非原文）：</p>
+<blockquote>
+<p>「我要重建一个拖了很久的流程：[流程名]。这是我之前看的 [研讨会笔记/现有流程文档]，Claude 已接我的 [Google Drive / Asana]，能看到现有流程。</p>
+<p>一次只做一步：先一起定出新流程的步骤，每步说明谁做、用什么工具、花多久；不要一次性输出全部。</p>
+<p>重复的步骤做成 [技能]，措辞不要绑定我个人，最后打包成同事能安装的 [插件/共享文件]。</p>
+<p>写好后帮我把流程写进 [SOP 文档]（用建议模式、大改动标黄），再更新 [Asana 项目]，凡是你改过的地方打上 [标记字段]，方便我复核。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<p>国内对应场景：任何一个“重要不紧急、拖了几周没人碰”的内部流程——报销审核、供应商准入、活动复盘、入职清单。做法照搬：把现有流程文档 + 参考资料交给智能体，一次只做一步；让它把重复步骤做成可复用的技能或模板；最后写进共享文档并打上“AI 改过”的标记，方便同事复核。钉钉、飞书、企业微信里同样有流程与任务工具，思路不变。</p>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>“几天”基线未量化</strong>：10 分钟 vs “几天都做不完”听起来省很多，但作者没说原来那几天具体花了多少小时，省时倍数算不出来；草稿不写“省了 X 小时”。</li>
+<li><strong>建议模式并不省心</strong>：SOP 的大块建议作者基本是先接受、再事后审阅——审阅负担仍在；大改动要让智能体标黄或分小块提交，否则等于没审。</li>
+<li><strong>技能存在个人账户是真问题</strong>：作者是打包成插件后才解决共享；读者照做要先确认自己用的工具是否支持导出/分享技能，否则换人就断档。</li>
+<li><strong>作者自述，未经审计</strong>：全部数字与效果来自作者本人记录，无第三方核验；这是她测试 Claude Cowork 系列的第四篇，同系列第一篇（28 页资助报告不到 1 小时）仍在暂缓队列、等 Xiao 裁决 Q23，不要混淆两案。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://perchnotes.substack.com/p/eight-weeks-of-putting-it-off-four</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
