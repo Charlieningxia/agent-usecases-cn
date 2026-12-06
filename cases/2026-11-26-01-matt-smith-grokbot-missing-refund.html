@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体帮你找回厂商承诺却没到账的退款：$11,178.37（已申请未到账） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">省钱账单 · 评分 81 · 状态：已申请未到账（厂商书面确认正在处理，钱未显示到账）</div><h1>让智能体帮你找回厂商承诺却没到账的退款：$11,178.37（已申请未到账）</h1><div class="meta">作者/出处：Matt Smith<br>原文：<a href="https://www.smithsense.com/p/grokbot-found-11178-i-didnt-know" rel="nofollow noopener">https://www.smithsense.com/p/grokbot-found-11178-i-didnt-know</a><br>日期：2026-11-21 · 工具：Grok Bot<br>成本：Grok Bot 须付费订阅，最低约 $30/月（SuperGrok；原文未给价，以当期定价为准） · 耗时：搭建约 30 分钟（设 bot + 上传账单）；bot 数周后主动上报</div><h2>一句话</h2>
+<p>Matt Smith 取消一趟游轮后以为 $11,178.37 退款早已到账，八个月都没核对；他设了一个专管账目的 Grok Bot，上传 13 个月信用卡账单后放任不管，数周后 bot 自己找上门：厂商 3 月 30 日承诺的退款从未入账，钱至今仍在追讨中。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li><strong>取消行程、拿到书面退款承诺</strong>：2025 年 7 月夫妻订 Four Seasons Yachts 南欧游轮，付订金 $12,702.69；2026 年 3 月因局势取消，3 月 30 日厂商邮件确认 $11,178.37 将在 14 个工作日内退回 Amex，余款留作未来行程抵用。</li>
+<li><strong>设一个只管钱的 bot</strong>：约六周前开始用 Grok Bot，设了几个各有使命的 bot；其中 “Savings” 只有一个任务：盯住每一笔钱的进与出。</li>
+<li><strong>上传 13 个月账单、放任不管</strong>：第一次对话里把 13 个月 Amex 账单上传给 Savings bot，本意是让它帮忙理清循环扣费；之后就没再管它。</li>
+<li><strong>bot 联合管邮件的 bot 主动上报</strong>：数周后 Savings bot 与管邮件的 “joe” bot 一起找上门：翻出 3 月 30 日厂商邮件，再逐笔核对账单，$11,178.37 的入账记录不存在——既无全额退款，也无部分退款；14 个工作日已拖成近八个月，双方都没发现。</li>
+<li><strong>他发邮件追问、当天拿到处理确认</strong>：11 月 20 日他写邮件问厂商钱在哪；厂商当天下午回信道歉，称已联系团队解决问题，“退款正在处理、很快会回到你账上”。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li><strong>$11,178.37 退款被发现从未到账（已申请未到账）</strong>：厂商 3 月 30 日书面承诺 14 个工作日内退回，实际近八个月未入账；作者 11 月 20 日追问后厂商书面确认正在处理，钱截至发文未显示到账。成稿全程不得写成“已追回”。</li>
+<li><strong>bot 是主动发现，不是被问才查</strong>：作者明言“我没让 Grok Bot 去找一笔失踪退款，我根本不知道有这笔钱”——数周无人指令，bot 自己比对承诺与入账后带着证据找上门。</li>
+<li><strong>同一文内次要结果</strong>：与 Doug 的播客现在 30 分钟能发，原来要两到三倍时间（作者自述，未作主结果）。</li>
+<li><strong>无入账凭证</strong>：原文未附账单截图或到账记录，数字以作者引用的厂商邮件原文为准。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>（结构还原，非原文——原文未给逐字提示词）</p>
+<ul>
+<li><strong>Savings bot 使命指令</strong>：“你是我的 Savings 智能体，只管一件事：盯住每一笔钱的进与出。每次账单进来，核对三项：[厂商承诺的退款/入账] 是否已到账、[订阅扣费] 是否与约定一致、[异常扣费] 列出来。发现‘承诺了但没到账’的钱，主动找我，附上原始邮件与账单记录。”</li>
+<li><strong>邮件 bot 配合指令</strong>：“读厂商来信，抽出每笔承诺：[金额]、[承诺到账时限]、[退到哪张卡]，交给 Savings bot 比对。”</li>
+<li><strong>比对规则</strong>：承诺邮件 + 账单入账记录必须在 [时限] 内对上；对不上就标记为异常并上报，不自行下结论说钱丢了。</li>
+<li><strong>上报格式</strong>：每笔异常附三样证据——厂商承诺邮件原文、账单中应出现入账的日期范围、核对结果（未找到）。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>钱还没到账</strong>：截至发文只有厂商“正在处理”的书面回复，无入账凭证；本案状态是“已申请未到账”，不是“已追回”。读者照做后若发现类似问题，仍须自己发邮件追讨、盯到账。</li>
+<li><strong>账单与邮箱交给智能体</strong>：做法要求把 13 个月信用卡账单与邮箱访问权交给 bot，含完整消费记录与卡号信息；隐私与数据泄露风险须在成稿显眼处说明，读者须用自己信任的工具与账号权限。</li>
+<li><strong>误报可能</strong>：bot 的比对结果须逐笔人工核对原始邮件与账单，不能直接当结论；本案中作者是先核对邮件原文再去追问的。</li>
+<li><strong>成本原文未给</strong>：Grok Bot 档位价原文未提；公开定价最低约 $30/月（SuperGrok），读者照做前须查当期定价；$30/月是否划算取决于账单规模，本案一笔就覆盖多年订阅费，但小额账单未必。</li>
+<li><strong>中国读者迁移</strong>：国内对应场景是航司/酒店/OTA 退款承诺、押金退还、信用卡账单核对；Grok Bot 国内不可直接用，方法可迁移到 Claude Code 或其他能读账单 + 邮件的智能体，核心是“承诺邮件 × 入账记录”逐笔比对 + 异常主动上报。</li>
+<li><strong>与同作者另一案不撞题</strong>：同作者 Matt Smith 另有 $4,600 订阅案（X 原帖 2026-11-01，二手聚合、未核、未发布），任务是砍订阅省月费，与本案“追踪已承诺未到账退款”任务不同；两案任务不同，$4,600 案未经核实、未在本站发布。</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

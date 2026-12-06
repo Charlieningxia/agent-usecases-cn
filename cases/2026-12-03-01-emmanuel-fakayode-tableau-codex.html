@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 Codex 替你改 Tableau 工作簿：预估 4 小时的重复活，20 分钟做完 · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">省时间行政 · 评分 72 · 状态：作者自述，未经审计（4 小时为作者预估基线，非实测）</div><h1>让 Codex 替你改 Tableau 工作簿：预估 4 小时的重复活，20 分钟做完</h1><div class="meta">作者/出处：Emmanuel Fakayode<br>原文：<a href="https://aidataking.substack.com/p/how-i-turned-4-hours-of-repetitive" rel="nofollow noopener">https://aidataking.substack.com/p/how-i-turned-4-hours-of-repetitive</a><br>日期：2026-11-30 · 工具：Codex（VS Code 内）、 Tableau Desktop<br>成本：VS Code 免费；Codex 成本原文未给出 · 耗时：作者实测约 20 分钟；读者首次照做约 30–60 分钟</div><h2>速览卡</h2>
+<ul>
+<li>分类：省时间行政</li>
+<li>结果：约 30 张表的 3 个指标动态单位显示，预估 4 小时以上的手工活实际约 20 分钟完成</li>
+<li>状态：作者自述，未经审计（4 小时为作者预估基线、非实测；20 分钟为实际耗时）</li>
+<li>成本：VS Code 免费；Codex 成本原文未给出</li>
+<li>耗时：约 20 分钟</li>
+<li>工具：Codex（VS Code 内）、Tableau Desktop</li>
+</ul>
+<h2>一句话</h2>
+<p>Tableau 里同一处改动要在几十张表上重复点几十遍时，别在界面里一一点——让 Codex 直接改工作簿底层的 XML，一次改全。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>先备份：把原始 .twbx 文件复制一份，只在副本上操作，绝不动原件。</li>
+<li>解包：把副本的扩展名从 .twbx 改成 .zip，解压出里面的 .twb 文件（.twb 就是工作簿定义的 XML 文件；.twbx 只是装着它和数据提取、图片等的压缩包）。</li>
+<li>在 VS Code 里打开解压出的文件夹和 .twb 文件，先看清 XML 结构。</li>
+<li>让 Codex 先检查并解释结构：说明要改什么、涉及哪些表、预期是什么效果、有什么约束；先让它讲清楚相关元素是怎么组织的，确认思路对了再动手。</li>
+<li>小步实施：不要一次要求改几百上千行 XML，分小步走，每步都看它改了什么。</li>
+<li>在 Tableau 里验证：打开改好的工作簿，逐项核对受影响的表、计算字段、筛选器、提示框和仪表板——XML 能通过校验不等于 Tableau 里是对的。</li>
+<li>重新打包：全选解压文件夹里的内容（改好的 .twb + Data 文件夹 + 图片等，选内容本身、不要多套一层外层文件夹），压缩成 ZIP，再把扩展名改回 .twbx。</li>
+</ol>
+<p>作者这次的具体任务：利益相关方要求约 30 张表上的 3 个常用指标按数值动态显示为百万、千或单位；手工做法要加 6 个新字段并在近 30 张表上逐一配表计算，作者预估 4 小时以上；用 Codex 直接改 .twb 的 XML，实际约 20 分钟。</p>
+<h2>结果</h2>
+<ul>
+<li>预估 4 小时以上的手工活，实际约 20 分钟完成（作者自述；4 小时为预估基线、非计时实测）。</li>
+<li>没有重建仪表板，也没有手动改 30 张工作表；改动只发生在工作簿结构层面。</li>
+<li>作者同文还列了同类适用场景：40 张表的提示框统一加字段、25 张表新增同一利润率计算、35 张表统一收入数字格式、20 张表加同一按月累计计算、术语批量替换——共同点是重复、有结构、可预测。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>作者给出的可直接改编的提示词原文（已按模板改为结构）：</p>
+<blockquote>
+<p>「我正在处理一个 Tableau 工作簿（.twb），需要在多张工作表上做一处一致的改动。首先，检查工作簿的 XML 结构，并在做任何修改之前解释相关元素是如何组织的。我的需求是：[说清要改什么]。改动适用于：[列出工作表，或说明识别它们的规律]。约束：- 不要改动无关的工作簿配置。- 不要改动数据源或提取文件。- 修改前先备份。- 实施前先解释拟议的改动。- 实施后准确总结改了什么。- 指出哪些地方需要人工验证。我会在 Tableau 里验证修改后的工作簿。」</p>
+</blockquote>
+<p>作者的建议：先让 Codex 检查并解释结构，再分小步实施；提示词质量决定成败，光说“帮我改一下工作簿”不够，要给足上下文和预期结果。</p>
+<h2>中国读者怎么迁移</h2>
+<p>国内 BI 场景同样有“同一改动重复几十遍”的活（如 FineBI、Power BI 的批量字段与格式调整）；迁移的重点不是 Tableau 本身，而是这套打法：先在副本上改结构文件、让智能体先讲清结构再动手、改完必须在原软件里逐项验证。不同 BI 工具的结构文件格式不同，照搬前先确认自家工具是否支持“解包—改结构—重打包”。</p>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>不备份就别动手</strong>：直接改工作簿可能引入错误；作者全程强调在副本上操作、保留原件作 fallback。</li>
+<li><strong>表计算最容易翻车</strong>：表计算依赖分区与寻址方式，同一公式在不同表上的行为可能不同，改完必须逐表验证。</li>
+<li><strong>XML 通过校验 ≠ Tableau 里是对的</strong>：必须在 Tableau Desktop 里打开改好的工作簿实测受影响的表、计算、筛选器、提示框和仪表板。</li>
+<li><strong>依赖关系会连锁断裂</strong>：字段、数据源、工作表引用、仪表板对象、参数之间互相依赖，改一处不理解依赖就可能破坏别处；重打包时漏掉 Data 文件夹或图片，Tableau 会找不到资源。</li>
+<li><strong>不要未经授权把含敏感数据的 workbook 交给 AI 工具</strong>；Codex 订阅/API 成本原文未给出，读者照做前先确认自己的 Codex 成本。</li>
+<li>结果为单次实测、无计时日志或前后截图；4 小时基线是作者预估，不是实测对比。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://aidataking.substack.com/p/how-i-turned-4-hours-of-repetitive</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
