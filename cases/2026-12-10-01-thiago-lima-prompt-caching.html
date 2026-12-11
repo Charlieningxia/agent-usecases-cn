@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体团队别每轮重读全部对话：开 prompt caching，每合并 PR 成本 $6.14 降到 $2.03（作者自述） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 75 · 状态：作者自述，未经审计</div><h1>让智能体团队别每轮重读全部对话：开 prompt caching，每合并 PR 成本 $6.14 降到 $2.03（作者自述）</h1><div class="meta">作者/出处：Thiago Lima<br>原文：<a href="https://limascloud.com/2026/12/06/mergecrew-claudedvan-round-two-part-1/" rel="nofollow noopener">https://limascloud.com/2026/12/06/mergecrew-claudedvan-round-two-part-1/</a><br>日期：2026-12-06 · 工具：mergecrew（开源）、 Claude API<br>成本：本轮实验实花 $48.82（$50 额度内；作者用的是将过期的 API 额度） · 耗时：改配置约半天内；本轮 35 次 run、1,663 次模型调用</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建</li>
+<li>结果：给开源智能体团队 mergecrew 开 prompt caching 后，每合并一个 PR 的成本从 $6.14 降到 $2.03，约便宜到原来的三分之一</li>
+<li>状态：作者自述，未经审计（账本为作者本人博客公布，含分项表；对比口径不完全一致，见风险段）</li>
+<li>成本：本轮实花 $48.82，合并 24 个 PR；工具开源，模型费按 API 用量付</li>
+<li>耗时：配置改造在轮次之间完成，具体工时原文未给出</li>
+<li>工具：mergecrew + Claude API</li>
+</ul>
+<h2>一句话</h2>
+<p>智能体每干一步都要把整段对话重读一遍、按全价付费——把不变的那部分（指令、工具定义、已有对话）标成可缓存，重复阅读只付约十分之一价钱。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>第一轮教训：作者让 mergecrew 一夜烧掉 $200 将过期额度，合并 33 个 PR、每个约 $6；复盘发现 prompt cache 读取为零，钱几乎全花在全价重发同一段对话上。</li>
+<li>第二轮改造：把每次请求里稳定的部分（指令、工具、已有对话）标为 cacheable，缓存读回价约为正常价的十分之一。</li>
+<li>同时把计划拆成约 180 个带文件清单、步骤和验收方式的 GitHub issue，并写明依赖顺序；预算改成每花 $10–15 停下来检查一次。</li>
+<li>长任务里让 API 清理旧工具结果（文件读取、搜索输出），上下文封顶在 100K 以内。</li>
+<li>中途发现 7 个 PR 有 5 个挂 CI——编码智能体从没跑过测试。于是接通沙箱内跑项目自己的 <code>npm test</code> / <code>npm run build</code>（含出网代理、沙箱用户主目录、Node 版本等一串修复）。</li>
+<li>给智能体加停损规则：同一失败修三次还过不去，就不提交、开 issue 说明需要人拍板什么、停下；质量门禁预算留 25–40% 余量，且只有作者本人能改门禁。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>本轮账本（作者自述，未经审计）：花 $48.82，35 次 run、1,663 次模型调用，开 29 个 PR、合并 24 个；输入 token 的 86% 来自缓存（7,200 万缓存读 vs 约 1.3 万未缓存）。</li>
+<li>对照第一轮：花 $202.60、合并 33 个；每合并 PR 成本 $6.14 → $2.03；每百行改动 $3.09 → $0.94；PR 中位大小 184 行 vs 168 行。</li>
+<li>浪费没消失：本轮 45% 花费落在无 PR 的 run 或被关闭的 PR 上（第一轮 43%）；最后 9 次 run 全部先跑测试、全部合并，合计 $13.83，约 $1.54/个。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文没有给出可直接复制的提示词，以下是按其做法还原的指令/配置骨架（结构还原，非原文）：</p>
+<blockquote>
+<p>「每次请求把 [系统指令 + 工具定义 + 已有对话] 标为 cacheable；新内容只追加在末尾，不改动前缀。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「长任务中定期清理旧的工具结果（文件读取、搜索输出），上下文保持在 [100K] 以内。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「提交前必须在沙箱里跑 [npm test] 和 [npm run build]；同一失败修 [3] 次仍不过：不提交，开 issue 写清需要人决定什么，然后停。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「质量门禁留 [25–40%] 余量；门禁数值只有我能改，智能体不得自行调低或调高。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>不用 mergecrew 也能用：任何按 token 计费的智能体/API 工作流，先查你的服务商是否支持 prompt caching（提示词缓存），把不变的系统提示、工具定义、长文档放进缓存前缀，变量内容放最后。</li>
+<li>第二个可搬的点是“先跑测试再提交 + 三次停损”：让编码智能体在提交前自己跑一遍项目测试，失败循环设上限，能直接砍掉一批无效花费。</li>
+<li>账本方法可照抄：按“每合并 PR 成本（含失败）”而不是“每成功一次成本”算账，浪费才藏不住。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>对比口径不完全一致</strong>：作者自承第二轮票更小、预先规划过，第一轮还付了自己的调研成本；“便宜三倍”里缓存是主因，但不是唯一变量。下一轮他才冻结配置做同口径对比。</li>
+<li><strong>45% 花费仍是浪费</strong>：无 PR 或被关 PR 的花费占比几乎没降，缓存省的是单价，不是成功率。</li>
+<li><strong>作者利益相关</strong>：mergecrew 是作者自己的开源项目，文末在征赞助/API 额度；账本为作者自述，未经审计。</li>
+<li><strong>额度背景特殊</strong>：两轮花的都是将过期的 API 额度，作者的实验设计（$50 一轮）未必对应普通用户的付费结构；照做前先按自己服务商的缓存价目表算一遍。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://limascloud.com/2026/12/06/mergecrew-claudedvan-round-two-part-1/</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
