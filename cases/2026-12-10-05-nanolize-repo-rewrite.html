@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体把整个代码仓库重写成 nano 版：9 个仓库 token 平均少 45.3%（前沿实验，未验证） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 70 · 状态：仅测试/概念验证（论文自报结果，未经独立复现）</div><h1>让智能体把整个代码仓库重写成 nano 版：9 个仓库 token 平均少 45.3%（前沿实验，未验证）</h1><div class="meta">作者/出处：Yukang Chen、Weian Mao、Yi Ge、Tianhe Ren、Wei Huang、Bohan Zhang、Shuai Yang、Zhengqin Li、Shaoteng Liu、Zeming Li、Haotong Lin、Xihui Liu、Xiaojuan Qi、Song Han<br>原文：<a href="https://arxiv.org/abs/2612.10354v1" rel="nofollow noopener">https://arxiv.org/abs/2612.10354v1</a><br>日期：2026-12-07 · 工具：nanolize（开源，NVlabs）、 编码智能体（论文实验用 Claude Fable 5.2，据二手转述）<br>成本：单次重写成本论文摘要与仓库 README 未给出；二手转述称 9 仓均值约 $126.86/仓、14 仓均值约 $168.78/仓——远超 $50/月线，未直读论文全文核实，引用须谨慎 · 耗时：安装一条命令；单仓重写时长原文摘要未给出（二手转述称 14 仓均值约 3 小时 12 分）</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（前沿实验，未验证）</li>
+<li>结果：用编码智能体把开源仓库从零重写成紧凑的 nano 版，9 个全量 Python 仓库代码 token 平均减少 45.3%，715/715 冻结行为检查通过；另 14 个多语言仓库平均减少 58.8%，603/603 检查通过</li>
+<li>状态：仅测试/概念验证——论文自报结果，未经独立复现；下游任务 token 节省（如 Detectron2 理解任务少 36.5%）同为论文自报</li>
+<li>成本：<strong>单次重写成本未在摘要/README 给出；二手转述的均值在 $126–169/仓量级，远超 $50/月线</strong>——这是前沿实验，不是省钱快赢</li>
+<li>耗时：安装一条命令；单仓重写为小时级（二手转述）</li>
+<li>工具：nanolize（开源）+ 你已有的编码智能体</li>
+</ul>
+<h2>一句话</h2>
+<p>代码仓库越积越臃肿，智能体每次读它都要多付 token——这条实验是让智能体按行为规格把仓库从零重写一遍，写代码的和出考题的互相看不见，考完才算数。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>分离重写与验证：一个智能体按原仓库的行为规格从零重写；另一个角色先把原仓库的测试和基线输出强化并“冻结”成行为检查，重写者看不到考题。</li>
+<li>重写完成后，用冻结检查验证新实现是否保留了选定的行为（全量保留，或只保留选定子集——两种口径分开报告）。</li>
+<li>实验一：9 个开源 Python 仓库（含 Detectron2），全量保留功能，代码 token 平均减少 45.3%，715/715 检查通过。</li>
+<li>实验二：14 个跨 7 种语言的仓库，代码 token 平均减少 58.8%，603/603 检查通过。</li>
+<li>下游验证：在 Detectron2 理解任务上，用重写版的智能体比用原版少用 36.5% token（论文自报）。</li>
+<li>工具开源：安装后用你已有的编码智能体驱动重写，工作留在独立目录/分支，不动你的检出与分支（仓库 README 自述）。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>9 仓全量重写：token 平均 −45.3%，715/715 冻结检查通过（状态：论文自报，未独立复现）。</li>
+<li>14 仓多语言：token 平均 −58.8%，603/603 检查通过（同上；其中含“只保留选定功能”的仓库，−94.8%、−99.2% 等极端数字均为选定子集口径，不可当全量结果引用）。</li>
+<li>23 个 nano 仓库已公开发布，可自行查验。</li>
+<li>单次重写成本与时长：摘要未给出；二手转述称 9 仓均值约 $126.86/仓、14 仓均值约 $168.78/仓、约 3 小时 12 分——未直读论文全文核实。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文是论文与开源工具，无可复制提示词；以下是其方法骨架（结构还原，非原文）：</p>
+<blockquote>
+<p>「先把 [仓库] 的现有行为冻结成检查：强化测试、记录基线输出，冻结后重写者不得查看。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「按行为规格从零重写 [仓库]，保留 [全部功能 / 选定子集：列明]，目标是行为不变、代码 token 尽量少。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「用冻结检查验收；没过的项逐项修复或如实报告，不许改考题。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「验收后算总账：重写花了多少、之后每次任务省多少、多久回本。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>普通读者现在不适合照做：单仓成本在百美元量级、小时级时长，且结果未经独立复现——这条是前沿实验位，价值在方法不在省钱。</li>
+<li>可搬走的方法是“写代码的看不见考题”：让一个智能体先冻结验收标准，另一个智能体实现，能显著减少“自己出题自己过”的自欺——这个分工在普通编码任务里同样成立。</li>
+<li>如果你的仓库被智能体高频读取，先算回本账：重写成本 ÷ 每次任务省的 token 钱，跑不够次数就不值得。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>未验证</strong>：全部数字为论文自报（作者团队含 NVIDIA、MIT、港大背景），未经独立复现；arXiv 预印本未经同行评审。</li>
+<li><strong>成本高且未明示</strong>：摘要与 README 未给出单次成本；二手转述的均值远超 $50/月线，照做前务必先小仓库试跑并盯紧花费上限。</li>
+<li><strong>口径陷阱</strong>：−94.8%（llama.cpp）、−99.2% 等是“只保留选定功能”的子集口径；全量口径是 −45.3%（9 仓）。引用时必须分清。</li>
+<li><strong>行为检查不等于全部行为</strong>：冻结检查通过只证明被测行为一致，未覆盖的边缘行为可能已悄悄改变；生产代码重写后仍需完整回归与人工审查。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://arxiv.org/abs/2612.10354v1</li>
+<li>https://github.com/NVlabs/nanolize</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

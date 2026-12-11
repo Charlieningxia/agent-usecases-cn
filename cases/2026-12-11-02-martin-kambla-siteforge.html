@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体建一个网站生成平台：人工 38 分钟、验收 20 过 19（前沿实验，未验证） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 71 · 状态：仅测试/概念验证（无用户、无收入，真实收款未完成）</div><h1>让智能体建一个网站生成平台：人工 38 分钟、验收 20 过 19（前沿实验，未验证）</h1><div class="meta">作者/出处：Martin Kambla<br>原文：<a href="https://60devminutes.substack.com/p/can-ai-build-a-one-stop-shop-for" rel="nofollow noopener">https://60devminutes.substack.com/p/can-ai-build-a-one-stop-shop-for</a><br>日期：2026-12-02 · 工具：Claude Code、 Cloudflare（Workers/Pages/D1/R2）、 Stripe（测试模式）<br>成本：生成单个网站 AI 成本约 $0.43，测试总 AI 花费约 $6.65（作者自述）；Claude Code 开发本身的总成本原文未给出 · 耗时：作者人工约 38 分钟（写规格约 12 分钟 + 配环境答问题约 12 分钟 + 反馈评审）；智能体工作约 5 小时 25 分钟</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（前沿实验位，未验证）</li>
+<li>结果：作者用约 38 分钟人工时间，让 Claude 建出网站生成平台 SiteForge：问卷→3 套设计→品牌套件→多语言站→CMS→自动部署上线；20 条验收标准过 19 条、17 条关键项全过</li>
+<li>状态：仅测试/概念验证——没有真实用户、没有收入，域名注册与真实收款都还没完成；不要把「平台建好了」读成「生意跑起来了」</li>
+<li>成本：生成一个站的 AI 成本约 $0.43，测试期 AI 总花费约 $6.65（均不含开发本身的 Claude Code 成本，该数字原文未给出）</li>
+<li>耗时：人工约 38 分钟，智能体约 5 小时 25 分钟</li>
+<li>工具：Claude Code + Cloudflare 全家桶 + Stripe 测试模式</li>
+</ul>
+<h2>一句话</h2>
+<p>这条实验回答的不是「能不能赚钱」，而是「一个人用一小时以内的人工时间，能把一个多系统集成的产品推到多远」——答案是推到了能真实部署、但还没开始卖的那一步。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>先写规格，不直接让智能体「建个网站生成器」：规格覆盖客户旅程、技术架构、品牌、网站生成、托管、域名、计费、安全与测试，并定下 20 条验收标准（17 条为关键项）。规格分内部版与公开版，公开版删去敏感的安全/运营细节，代码与公开规格放在 GitHub。</li>
+<li>人工时间这样花：约 12 分钟写规格，约 12 分钟配环境变量/API key 并回答智能体的问题，剩下是测试和反馈（例如「用户进度不清晰，改成弹窗」）。总计约 38 分钟；智能体工作约 5 小时 25 分钟。</li>
+<li>关键架构决定：不让 AI 为每个客户站生成任意 HTML/CSS/JS，而是让 AI 生成结构化数据，再由确定性渲染引擎套预定义组件出站——牺牲一点自由度，换 CMS 能统一管理、安全与无障碍可控。</li>
+<li>技术栈全部压在 Cloudflare 上：Workers + Hono 后端、D1 数据库、R2 存储、Workflows 后台任务、Pages 托管客户站；文本生成用 Claude，图片生成用 FLUX（约 $0.001/张）。</li>
+<li>本地用模拟服务跑通后，接真实 API 又暴露 9 个本地没测出的缺陷（例如 schema 合法但太复杂、API 报「compiled grammar is too large」，靠简化结构解决）。</li>
+<li>单独请另一个 AI 智能体做安全评审：查出 12 项问题、2 项高危，作者称已全部修复并加回归测试——同时明说评审者也是 AI，不等于保证安全。</li>
+<li>设计质量用盲测 A/B 量化：Claude 先写通用设计手册 + 8 个行业手册，新旧两种生成方式盲评，旧版 6/8 胜、新版 8/8 胜（平均分 21/25 vs 18.5/25）；作者提醒这是 AI 评 AI，不是真客户。</li>
+<li>生成图片标注为示例图、要求商家发布前替换；客户评价、资质等事实内容同理不许编造。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>验收：20 条标准过 19 条，17 条关键项全过（作者自述，未经独立验证）。</li>
+<li>成本账本（作者自述）：生成 3 套设计 + 一个网站 + 内容 + 5 张图，AI 成本约 $0.43；测试期 AI 总花费约 $6.65。<strong>不含</strong>托管、维护、客服、域名、获客，也不含开发本身的 Claude Code 花费（原文未给出）。</li>
+<li>性能：示例站 Lighthouse 移动端性能与无障碍均 100/100（加图片后曾从 99 掉到 80、页面 2.6MB，转 WebP 后约 345KB 恢复）。</li>
+<li>未完成：Stripe 只是测试集成、真实收款没通；域名自动注册只有基础设施、没真注册；作者自评约完成目标的 90%，并明说还没决定要不要把它做成生意。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文未给出完整提示词；以下是按其做法还原的指令骨架（结构还原，非原文）：</p>
+<blockquote>
+<p>「先按这份规格建：[客户旅程 / 架构 / 集成清单 / 安全要求 / 测试]。验收标准共 [20] 条，其中 [17] 条为关键项，逐条对照报告过没过。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「AI 只生成结构化数据（内容、结构、配色、字体），页面由确定性渲染引擎套预定义组件生成，不许为每个客户站写任意 HTML/CSS/JS。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「本地模拟跑通不算完：接真实 API 再测一遍，缺陷逐个修并留回归测试。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「另派一个独立智能体做安全评审，问题分级报告；修复后加回归测试，不许自己审自己。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「生成图片标注示例、评价与资质不许编造，发布前由商家替换。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>普通读者照做门槛不低：需要会配 Cloudflare/Stripe/API key 的开发者基础；这条的价值在方法——「先写规格 + 验收标准」和「结构化数据 + 确定性渲染」两个决定，可搬到任何让智能体建多集成产品的场景。</li>
+<li>算账口径可照抄：把「生成单件的边际成本」和「开发本身的成本」分开记；只报前者会严重低估真实投入（本案开发成本恰恰未给出）。</li>
+<li>若想验证同类想法，先停在作者停的那条线之前：能部署的演示 ≠ 能收款的生意，域名、收款、客服、合规是另一段成本。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>未验证</strong>：无用户、无收入、真实收款未通；20 过 19、设计盲测、安全评审结论均为作者自述或 AI 评 AI，未经独立验证。</li>
+<li><strong>开发成本未给出</strong>：$0.43 是生成单个站的边际 AI 成本，5 小时 25 分钟智能体开发的 Claude Code 花费原文没有数字，照做预算不能只看 $0.43。</li>
+<li><strong>平台上限</strong>：Cloudflare Pages 每账户默认 100 个项目，作者明说实验就停在这个量级；真做托管生意要另算配额与成本。</li>
+<li><strong>安全不保证</strong>：独立评审也是 AI 做的，12 项问题「已修复」为作者自述；涉及收款与客户数据前必须有真人安全审查。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://60devminutes.substack.com/p/can-ai-build-a-one-stop-shop-for</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

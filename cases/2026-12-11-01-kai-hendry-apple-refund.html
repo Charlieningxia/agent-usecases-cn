@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体替你填 Apple 退款表：忘取消的试用年费 £5.99 已退回卡里（作者自述） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">省钱账单 · 评分 70 · 状态：已到账（作者自述，11-03 更新确认 credit note 到卡）</div><h1>让智能体替你填 Apple 退款表：忘取消的试用年费 £5.99 已退回卡里（作者自述）</h1><div class="meta">作者/出处：Kai Hendry<br>原文：<a href="https://dabase.com/blog/2026/claude-apple-refund/" rel="nofollow noopener">https://dabase.com/blog/2026/claude-apple-refund/</a><br>日期：2026-11-01（2026-11-03 更新） · 工具：Claude Code、 Fastmail MCP、 Claude in Chrome<br>成本：Claude 订阅档位与 Fastmail 费用原文未给出 · 耗时：一句话指令 + 两次人工接管（登录、提交确认）；Apple 审核约 2 天</div><h2>速览卡</h2>
+<ul>
+<li>分类：省钱账单（30 分钟快赢位）</li>
+<li>结果：忘取消免费试用被扣的 PhotoSync Premium 年费 £5.99，智能体查收据、代填 Apple 退款表，退款已批准并退回卡里</li>
+<li>状态：已到账（作者 11-03 更新：credit note 已到，£5.99 退回卡里；作者自述，未经审计）</li>
+<li>成本：Claude 订阅档位原文未给出；金额本身只有 £5.99，这条的价值在流程不在金额</li>
+<li>耗时：作者只下了一句指令，中间接管两次；Apple 审核约 2 天</li>
+<li>工具：Claude Code + Fastmail MCP（读邮件）+ Claude in Chrome（驱动浏览器）</li>
+</ul>
+<h2>一句话</h2>
+<p>试用忘取消、被扣年费这种小额账单，自己点退款流程嫌烦、放着又亏——让智能体去邮箱里找收据、去官网填表，你只负责输密码和点最后的确认。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>作者先自己取消了订阅（避免下一年再扣），然后给 Claude Code 一句指令：给了订单号、说明产品不用了、是忘取消试用、要退款，问它能不能控制电脑去办。</li>
+<li>Claude 通过 Fastmail MCP 在邮箱里搜订单号，读到 Apple 收据，拿到应用名、价格和扣费日期；收据还注明英国客户 14 天内可取消。</li>
+<li>Claude 用 Claude in Chrome 扩展在浏览器里开新标签页，进入 Apple 的 Report a Problem 页面。</li>
+<li>第一次人工接管：页面要 Apple 账户密码，Claude 不输密码，停下来请作者自己登录。</li>
+<li>登录后 Claude 关掉 Family Sharing 提示，读页面的无障碍树（accessibility tree）来选下拉框：「申请退款」→「我无意续订订阅」——作者说这比对着截图猜点击位置可靠。</li>
+<li>它只勾选 PhotoSync 那一行，放大核对订单号和 £5.99 与收据一致；下方的 iCloud+ 扣费没有误勾。</li>
+<li>第二次人工接管：提交前它先汇总（项目、理由、金额）等作者确认，作者说可以才提交。</li>
+<li>提交后读回结果：「申请已提交」，预计 11 月 3 日前出决定；它还备了后手——若被拒，可按英国 14 天「撤回权」再申请一次。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>11 月 1 日提交申请（状态：已申请，未到账）。</li>
+<li>11 月 3 日作者更新：Apple 已批准，credit note 到达，£5.99 退回卡里（状态：已到账，作者自述）。</li>
+<li>作者省下的是整套流程的动手时间：找收据、对订单、填表都由智能体完成；他只做了登录和提交确认两步。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖给出了作者的原话指令（英文一句）；以下为结构还原，变量用 [方括号] 标出：</p>
+<blockquote>
+<p>「我收到 [平台] 的扣费通知，订单号 [订单号]（收据在我的邮箱里），产品我不用了、是忘取消试用。我想把钱退回来。你能控制我的电脑去申请退款吗？」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「涉及密码时停下来让我自己输；提交这种不可撤销的操作前，先汇总项目、理由、金额，等我确认再点。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>Apple 退款流程本身对中国区 Apple ID 同样存在（reportaproblem.apple.com），忘取消试用被扣费时可照此办；理由选项与审核口径以当地页面为准。</li>
+<li>可搬走的是「读邮件找收据 + 驱动浏览器填表 + 两处人工接管」的分工：任何要先翻收据、再填官网表单的小额退款/取消流程（云服务、软件订阅、会员）都能套。</li>
+<li>没有 Fastmail MCP 也能做：把收据邮件转发/截图给智能体，或直接把订单号、金额、扣费日期写进指令，省掉读邮箱这一步。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>金额很小</strong>：£5.99 是这条的真实结果，不要期待同类操作必然退回大额款项；订阅是否可退取决于平台政策与时限（如英国 14 天撤回权），过期或已使用可能被拒。</li>
+<li><strong>先取消再退款</strong>：作者是先取消订阅再申请退款；只退款不取消，下个周期还会再扣。</li>
+<li><strong>浏览器代填的边界</strong>：密码必须自己输、提交前必须自己核对勾选行——智能体勾错一行（比如误勾 iCloud+）的后果由你承担；作者案例里它主动放大核对，但这不是保证。</li>
+<li><strong>成本未明示</strong>：Claude 订阅档位与 Fastmail 费用原文未给出；为退 £5.99 专门开通付费工具不划算，这条适合已经有这些工具的人顺手用。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://dabase.com/blog/2026/claude-apple-refund/</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
