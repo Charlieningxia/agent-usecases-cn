@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 Claude 读 3 个月银行对账单：健身房双重扣费 $126 已退，当天下午取消 7 项订阅 · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">省钱账单 · 评分 87 · 状态：作者自述，未经审计（$126 退款作者称健身房已退回；7 项订阅已取消；$59.97/月、约 $720/年为年化推算）</div><h1>让 Claude 读 3 个月银行对账单：健身房双重扣费 $126 已退，当天下午取消 7 项订阅</h1><div class="meta">作者/出处：Josh Dubowsky<br>原文：<a href="https://medium.com/@JoshDubowsky/i-nearly-paid-the-same-bill-twice-claude-found-it-in-my-bank-statement-271136673791" rel="nofollow noopener">https://medium.com/@JoshDubowsky/i-nearly-paid-the-same-bill-twice-claude-found-it-in-my-bank-statement-271136673791</a><br>日期：2026-12-08 · 工具：Claude<br>成本：Claude 订阅成本原文未给出 · 耗时：首次约 1 分钟出结果 + 致电健身房 9 分钟；之后每月约 10 分钟例行复查</div><h2>速览卡</h2>
+<ul>
+<li>分类：省钱账单</li>
+<li>结果：Claude 约 1 分钟读完 3 个月 214 笔对账单，找出健身房双重扣费 $42×2/月（3 个月共 $126）、已取消仍扣费的 $9.99/月照片存储、被遗忘的 $7.99 试用；作者当天下午取消 7 项订阅，致电健身房 9 分钟，$126 作者称已退款</li>
+<li>状态：作者自述，未经审计——$126 退款无凭证截图；$59.97/月、约 $720/年为年化推算，非已实现</li>
+<li>成本：Claude 订阅成本原文未给出</li>
+<li>耗时：首次约 1 分钟出结果 + 致电 9 分钟；之后每月约 10 分钟</li>
+<li>工具：Claude</li>
+</ul>
+<h2>一句话</h2>
+<p>3 个月银行对账单 214 笔，Claude 约 1 分钟就找出健身房每月重复扣两次的 $42、一个 3 月已取消还在扣的 $9.99 订阅和一个被遗忘的 $7.99 试用——作者当天下午取消 7 项订阅，$126 作者称已退回。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>下载 8–10 月 3 个月银行对账单 PDF（214 笔），先遮住账号再上传 Claude。</li>
+<li>用一句话指令（见提示词结构）让 Claude 只列出重复扣费，不给建议。</li>
+<li>Claude 约 1 分钟找出三处问题：① 健身房双重扣费 $42×2，每月 3 日同日两笔（&quot;MEMBERSHIP&quot;与&quot;MBR DD&quot;），自 8 月 App 崩溃重复注册起，3 个月共 $126；② 3 月已取消（有确认邮件）的照片存储 $9.99/月仍在扣；③ 9 月为看一部电影注册的流媒体 $7.99，免费周结束被遗忘。合计 $59.97/月非意愿支出，年化约 $720。</li>
+<li>作者当天下午取消 7 项订阅（留 4 项有意保留）；亲自致电健身房 9 分钟，对方退回 3 个月重复会费 $126（作者称已退款）。</li>
+<li>另追问 Claude“哪些扣费停了我也不会察觉”，Claude 将 31 项固定支出分两堆，11 项作者不会察觉。</li>
+<li>现每月第一个周日重复一次，约 10 分钟。</li>
+<li>误报坦诚：Claude 另 flag 超市同日两笔，实为作者大采购后忘买牛奶又跑一趟，合法。作者自承一处扫描件把 7 误读为 1，须人工核对金额。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>已退款（作者自述）：健身房 3 个月重复会费 $126，作者称已退回，无退款凭证截图。</li>
+<li>已取消：当天下午取消 7 项订阅（留 4 项有意保留）。</li>
+<li>年化推算：$59.97/月、约 $720/年为取消后的未来节省推算，非已实现；标题与正文只写已退的 $126 与已取消的 7 项，不把年化数写成已省下的钱。</li>
+<li>状态标签：作者自述，未经审计。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文给出的起始提示词逐字引用（括号内为变量）：</p>
+<blockquote>
+<p>「Read these three bank statements. List every payment that happens more than once, with the amount and the dates. Do not give me advice. Just the list.」</p>
+<p>（中文对应：读这三份银行对账单。列出每一笔重复发生的扣费，带金额和日期。不要给建议，只要清单。）</p>
+</blockquote>
+<blockquote>
+<p>（复核后追问）「Which of these payments would I notice if they stopped?」</p>
+<p>（中文对应：这些扣费里，哪些停了我会察觉？）</p>
+</blockquote>
+<blockquote>
+<p>复核要点：上传前遮住账号；Claude 标出的每一笔都要人工核对金额（原文有扫描件把 7 误读为 1 的例子）；超市同日两笔这类误报要自己判断是否合法。</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>任务可直接迁移：银行 App 账单、支付宝/微信账单导出成 PDF 或 CSV，同样可以按月交给智能体逐笔找重复扣费与被遗忘的订阅。</li>
+<li>可复用的核心是同一套做法：遮账号后上传对账单 → 只让智能体列重复扣费（先不要建议）→ 人工逐笔核对金额 → 自己打电话或在 App 里取消。</li>
+<li>同样原则：涉及银行账号、卡号等敏感信息，先遮掉再上传；验证码与短信验证永远自己做，不要交给智能体。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>$126 退款无凭证</strong>：作者称健身房已退款，但原文无退款截图；状态写“作者自述，未经审计”，不写“已证实到账”。</li>
+<li><strong>$720/年是推算</strong>：$59.97/月、约 $720/年是取消后的未来节省年化数，不是已经省下的钱。</li>
+<li><strong>扫描件会误读数字</strong>：作者自承一处扫描件把 7 误读为 1；Claude 标出的每一笔金额都要人工核对，不要直接按清单取消或索赔。</li>
+<li><strong>Claude 订阅成本未给出</strong>：原文未提作者用的 Claude 套餐与费用；只为查一次账单开订阅未必划算。</li>
+<li><strong>隐私风险</strong>：上传银行对账单前务必遮住账号，仅限本人账户；不同卡须逐个查。</li>
+<li><strong>披露</strong>：作者文内推广 $7 提示词库与 &quot;The Complete Claude System&quot;，与本文作者为同一人；本文只转述其用例，不背书其付费产品。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://medium.com/@JoshDubowsky/i-nearly-paid-the-same-bill-twice-claude-found-it-in-my-bank-statement-271136673791</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

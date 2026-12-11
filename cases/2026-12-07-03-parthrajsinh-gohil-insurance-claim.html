@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让 Claude 帮你跑完保险理赔：62 页账单整理成 16 个 PDF，全额获批 · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">赚钱 · 评分 76 · 状态：已批准未到账（Care app 显示 Claim Approved，全额上限、无扣减；款项未确认到账；获批卢比金额截图已涂黑）</div><h1>让 Claude 帮你跑完保险理赔：62 页账单整理成 16 个 PDF，全额获批</h1><div class="meta">作者/出处：Parthrajsinh Gohil<br>原文：<a href="https://x.com/parthgohil09/status/2125540019914072284" rel="nofollow noopener">https://x.com/parthgohil09/status/2125540019914072284</a><br>日期：2026-11-25 · 工具：Claude<br>成本：Claude 订阅成本原文未给出 · 耗时：提交当日完成整理与上传；提交 2 天后获批（原文未给出整理耗时）</div><h2>速览卡</h2>
+<ul>
+<li>分类：赚钱</li>
+<li>结果：医院不在保险公司直付网络内，作者先垫付住院费；Claude 读完 190 页保单条款、把 62 张账单照片整理成 16 个 PDF、填完理赔门户 19 个上传位，提交 2 天后 Care app 显示全额获批、无扣减</li>
+<li>状态：已批准未到账——获批状态有 App 截图佐证；获批卢比金额在截图中被涂黑，未给出；款项是否到账未确认（截至 2026-12-07 作者时间线无到账跟进帖）</li>
+<li>成本：Claude 订阅成本原文未给出</li>
+<li>耗时：提交当日完成整理与上传；提交 2 天后获批</li>
+<li>工具：Claude</li>
+</ul>
+<h2>一句话</h2>
+<p>住院费先垫付了，理赔要读 190 页条款、往 19 个上传位各放对文件——让 Claude 先读保单、再把 62 页账单整理成 16 个 PDF、逐项核对后提交，2 天后全额获批。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>先不碰表格：把电子医保卡与保单权益页两份 PDF 交给 Claude（桌面 App），只问一句“要理赔，从哪开始、还需要什么”。Claude 先读保单。</li>
+<li>Claude 读完保单条款（190 页）与保险公司 Claim Genie 理赔门户说明，确认要交的材料清单：出院小结、分项账单等 19 个上传位各有不同要求。</li>
+<li>作者用手机 Google Drive 扫描功能把 62 页账单拍成照片交给 Claude；Claude 读账单、按保单理赔类别匹配材料，并列出缺的材料（Aadhaar、PAN 等）。</li>
+<li>Claude 写了一个调用苹果内置 OCR 的小脚本提取全部账单数据，核对金额、日期与重复页：首张账单 ₹25,500（现金）、最终账单 ₹1,01,500、3 张付款单重复；还发现一张 ₹50 药房单据属于另一笔账单、不在这次理赔里。</li>
+<li>Claude 把照片拼成 16 个干净的 PDF（出院小结、最终账单、药房账单、病历、化验单、处方等），并请作者核对一个关键点：病人是他妻子吗。</li>
+<li>在 Claim Genie 门户填报：Claude 填好每个字段，作者只做验证码与短信验证；上传页要求遮掉 Aadhaar 号码，作者的没遮，Claude 写脚本把 62 张照片里的号码全部涂黑、重新生成 PDF，再上传 16 个 PDF 到 19 个上传位。</li>
+<li>遇到障碍：App 内浏览器无法附加文件，Claude 请作者切到真实浏览器（经 Claude 扩展）继续填报。</li>
+<li>提交前复核：作者问“没错吧？我什么都没核对过”，Claude 重读每个 PDF 第一页、逐个打开上传位核对文件与位置，确认全部正确才提交。</li>
+<li>提交后 2 天，Care app 显示 Claim Approved，全额上限、无扣减。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>理赔获批：Care app 显示 Claim Approved，作者称“全额上限、无扣减”（the full cap, nothing lost to deductions）。</li>
+<li>金额口径：最终账单 ₹1,01,500（62 页账单总额）；获批的具体卢比金额在截图中被涂黑，原文未给出。</li>
+<li>状态分段：已批准，未确认到账——原文未提及款项已收到；截至 2026-12-07 作者时间线无到账跟进帖。</li>
+<li>作者自述他做的事：回答问题、拍照、输验证码与短信验证、点提交；没做的事：读保单、读 190 页条款、读 62 张账单照片、猜 19 个上传位各放什么。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文只给出一句起始提示词（其余为对话式推进），可复用的骨架（括号内为变量）：</p>
+<blockquote>
+<p>「我们要提交这份理赔。先告诉我你会从哪开始、还需要什么。」（先让 Claude 读保单与理赔门户说明，再动手；不要一上来就填表）</p>
+</blockquote>
+<blockquote>
+<p>（交材料后）「这是账单照片。按保单的理赔类别匹配材料，列出还缺什么，并核对金额、日期与重复页。」</p>
+</blockquote>
+<blockquote>
+<p>（提交前）「没错吧？我什么都没核对过。」（让 Claude 重读每个文件首页、逐个核对上传位与文件对应关系，确认无误再提交）</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>流程可迁移、入口要换：Care Health、Claim Genie 门户、Aadhaar、PAN 都是印度本地要素；国内对应的是保险公司 App/小程序理赔入口、医保报销、异地就医备案，材料清单以各家要求为准。</li>
+<li>可复用的核心是同一套做法：先让智能体读条款与材料清单、再交账单照片 OCR 核对（金额、日期、重复页）、生成分好类的 PDF、提交前逐项复核上传位。</li>
+<li>同样原则：涉及身份证、银行卡等敏感信息，先遮掉再上传；验证码与短信验证永远自己做，不要交给智能体。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>只确认获批，未确认到账</strong>：App 截图显示 Claim Approved，但获批金额被涂黑、款项是否到账原文未说；本篇标题写“全额获批”不写“已拿到钱”。</li>
+<li><strong>印度本地要素</strong>：Care Health 团体保单、Aadhaar、PAN、Claim Genie 门户均为印度本地；国内读者须按自己保险公司的入口与材料清单重走一遍。</li>
+<li><strong>金额是账单额，不是到手额</strong>：₹1,01,500 是最终账单总额；获批金额未给出，不能写成“拿回 ₹1,01,500”。</li>
+<li><strong>App 内浏览器有坑</strong>：原文遇到 App 内浏览器无法附加文件，须切到真实浏览器继续；复现时预留这一步。</li>
+<li><strong>复核仍须人工确认</strong>：Claude 提交前逐项核对过，但作者本人是投保责任人；理赔材料有误可能导致拒赔，提交前务必自己再看一遍关键页。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://x.com/parthgohil09/status/2125540019914072284</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

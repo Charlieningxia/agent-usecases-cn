@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体给没有 API 的 App 造一个接口：2 小时打通记餐 · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">生活办事 · 评分 77 · 状态：已节省（每餐省去 4 步人工抄数；未给出分钟数）</div><h1>让智能体给没有 API 的 App 造一个接口：2 小时打通记餐</h1><div class="meta">作者/出处：Parthi Loganathan<br>原文：<a href="https://x.com/parthi_logan/status/2128513107823902797" rel="nofollow noopener">https://x.com/parthi_logan/status/2128513107823902797</a><br>日期：2026-12-03 · 工具：Claude Code、 Gemini、 MacroFactor、 Cloudflare Workers、 Apple Shortcuts<br>成本：$0（Cloudflare 免费层；Gemini 需支持自定义 MCP 连接器的套餐，MacroFactor 需自有订阅） · 耗时：搭建约 2 小时（作者标题句）；正文另写与 Claude Code 实际往返约 20 分钟，两处口径均按原文保留</div><h2>速览卡</h2>
+<ul>
+<li>分类：生活办事</li>
+<li>结果：MacroFactor 没有公开 API，作者让 Claude Code 用 2 小时造了一个 MCP 服务器 + iPhone 快捷指令，外出吃饭从 4 步人工抄数变成对 Gemini 说一句话、点一下通知就记进 App</li>
+<li>状态：已节省——系统已建成并在用，每餐省去 4 步人工抄数；未给出分钟数</li>
+<li>成本：$0（Cloudflare 免费层，Gemini 套餐与 MacroFactor 订阅除外，见风险一节）</li>
+<li>耗时：搭建约 2 小时（作者标题句）；正文另写与 Claude Code 实际往返约 20 分钟</li>
+<li>工具：Claude Code、Gemini、MacroFactor、Cloudflare Workers、Apple Shortcuts</li>
+</ul>
+<h2>一句话</h2>
+<p>外出吃一顿饭，要先问 AI 估热量、再手抄数字进记餐 App、再查今天还剩多少、再回去问能吃什么——让智能体造一个桥接，把四步抄数变成一句话加一次点按。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>发现 MacroFactor 没有公开 API，但有 Apple Shortcuts 动作（记餐、读当日总量）。</li>
+<li>让 Claude Code 搭建：一个约 400 行的 MCP 服务器，部署在 Cloudflare 免费层，作为自定义连接器接进 Gemini；一个 iPhone 快捷指令（MF Log），负责把待记的餐拉进 MacroFactor；一个 Bark 推送通知，点一下就执行。</li>
+<li>现在流程：对 Gemini 说一句话，如“ribeye sandwich from Sanwits”，Gemini 估出 720 kcal、50g 蛋白质并排队；点一下通知，MF Log 把这餐记进 MacroFactor；问晚餐能吃什么时，Gemini 已知道今天还剩多少热量。</li>
+<li>完整搭建步骤与代码见作者公开仓库（README 全文已读）：部署 Worker、生成并安装快捷指令、把连接器 URL 粘贴进 Gemini、设“打开/离开 MacroFactor 时自动运行 MF Log”的自动化。</li>
+<li>作者下一步计划：DoorDash 有命令行工具可搜店下单，作者已排队等候，届时 Gemini 还能直接下单（未实现）。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>系统已建成并在用：作者实测“一句话 + 点一下通知”即完成记餐；当日剩余热量可随时问 Gemini。</li>
+<li>状态：已节省——每餐省去原来 4 步人工抄数；原文未给出每餐省几分钟。</li>
+<li>仓库公开（github.com/parthibanloganathan/macrofactor-bridge，创建于 2026-12-02，README 含完整搭建步骤），但创建仅 1 天、0 星，未经他人复现验证。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文未给出逐字提示词；按作者仓库 README 可复用的做法骨架（括号内为变量）：</p>
+<blockquote>
+<p>（把仓库 README 交给 Mac 上的编码智能体）「按这份 README 搭 [没有 API 的 App] 的桥接：部署服务器、生成快捷指令、接进 [AI App]。需要我动手的部分只留给我：登录授权、把快捷指令传到手机、粘贴连接器 URL、建自动化。Token 不要写进聊天记录和代码库。」</p>
+</blockquote>
+<blockquote>
+<p>（日常使用）「我在 [餐厅] 吃了 [菜名]，记下来。」「今天还剩多少？」「附近有什么符合我剩余热量的？」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>思路可迁移、工具要换：MacroFactor、Gemini 自定义连接器、Cloudflare Workers、Apple Shortcuts、Bark 都是海外服务组合；国内复用时把“记餐 App”换成你自己在用的 App，关键是找它有没有官方快捷指令/开放接口可借道——作者明确不用非官方私有接口（MacroFactor 私有接口自 2026 年 5 月起已关闭第三方，且违反其条款）。</li>
+<li>同类任务都适用这个桥接思路：凡是“AI 能判断、App 能执行、中间缺一个接口”的日常任务（记账、打卡、同步数据），都可以让智能体造一个小服务器加系统快捷指令打通。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>前置条件不少</strong>：需要 iPhone（装 MacroFactor 与快捷指令 App）、一台 Mac（签名快捷指令文件）、免费 Cloudflare 账号、以及支持自定义 MCP 连接器的 Gemini 套餐（原文写 Google AI Pro 或 Ultra）；MacroFactor 本身是付费订阅。$0 指的是“在已有套餐之外新增 $0”。</li>
+<li><strong>搭建时间两处口径</strong>：作者标题句说 2 小时，正文说与 Claude Code 实际往返约 20 分钟；本篇不统一口径，两处均按原文写，读者应按 2 小时留预算。</li>
+<li><strong>估算热量是模型判断</strong>：有公开营养数据时模型会查，没有时就是估算；记错了要在 App 里自己删，快捷指令记餐时没有确认界面。</li>
+<li><strong>仓库很新</strong>：创建于 2026-12-02，0 星、无他人复现记录；README 写明 token 只放 URL 路径，拿到完整 URL 的人能读你的总量和排队记录，须当密码保管。</li>
+<li><strong>下一步未实现</strong>：Gemini 直接下单外卖只是作者的计划（在等 DoorDash 命令行工具），不要当作已实现的功能。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://x.com/parthi_logan/status/2128513107823902797</li>
+<li>https://github.com/parthibanloganathan/macrofactor-bridge</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

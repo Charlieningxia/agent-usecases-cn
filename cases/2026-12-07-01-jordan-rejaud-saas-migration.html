@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体逐项审你的 SaaS 账单：一年砍掉 $5,509 · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">省钱账单 · 评分 77 · 状态：已节省（$5,509/年为已完成迁移的年化节省；61% 总成本降幅含裁员因素，另述）</div><h1>让智能体逐项审你的 SaaS 账单：一年砍掉 $5,509</h1><div class="meta">作者/出处：Jordan Rejaud<br>原文：<a href="https://strangenewworld.net/ai-runs-my-business/" rel="nofollow noopener">https://strangenewworld.net/ai-runs-my-business/</a><br>日期：2026-10-31 · 工具：AI agents（原文未点名模型）、 Better Auth、 Libredesk、 GlitchTip<br>成本：AI 约 $117/月（原文；超过 $50/月，见风险一节）；迁移目标均为开源/免费方案 · 耗时：原文未给出总耗时；审查为一次性，迁移逐项进行（Auth0 于 10 月迁出）</div><h2>速览卡</h2>
+<ul>
+<li>分类：省钱账单</li>
+<li>结果：智能体逐行审账单，把 5 项付费 SaaS 换成开源/自建/免费方案，一年省 $5,509（Auth0 $959、Zendesk $1,452、Sentry + New Relic $1,578、体育 API $828、星座 API $692）</li>
+<li>状态：已节省——迁移已完成，Auth0 于 10 月迁出；$5,509 为年化节省。另：业务总成本半年 $71k→$27.5k、降 61%，该数字含裁掉全部人力成本在内，不能只算到智能体头上</li>
+<li>成本：AI 约 $117/月（原文称含全部项目，高估了 Parakeet 自身用量）</li>
+<li>耗时：原文未给出总耗时</li>
+<li>工具：AI agents（原文未点名模型）、Better Auth、Libredesk、GlitchTip</li>
+</ul>
+<h2>一句话</h2>
+<p>每个月自动扣费的 SaaS 账单里，总有几项你早已不用、或已有免费替代品——让智能体逐行审一遍账单、逐项换掉，一个人运营的 SaaS 一年省下 $5,509。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>让已接入记账软件的智能体逐行审 6 个月的全部业务支出，查清每笔收费是干什么的。</li>
+<li>凡是能用 AI 模型直接替代、或开源自托管程序替代、或一段小程序替代的收费项，全部列出。</li>
+<li>智能体逐项做迁移、缺什么就现写：给新客服系统写命令行工具和 AI 助手、写代码让模型每天写星座运势。</li>
+<li>一次只换一项，旧工具先留着跑，等新方案能用了再取消旧订阅。</li>
+<li>迁移分项表（原文表格）：</li>
+</ol>
+<p>   - Auth0 → Better Auth（开源库），$959/年。Auth0 按活跃用户收费，最后一个月 $231。</p>
+<p>   - Zendesk → Libredesk（自托管开源客服），$1,452/年。</p>
+<p>   - Sentry + New Relic → GlitchTip（自托管开源报错追踪，接同一格式的上报；New Relic 改用免费档），$1,578/年。</p>
+<p>   - 体育 API → ESPN 免费源，$828/年。</p>
+<p>   - 星座 API 与站点 → 模型写运势 + Cloudflare，$692/年。</p>
+<ol>
+<li>凡是花钱或对外发消息的操作，都要作者本人先确认才执行。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>5 项迁移完成，年化节省 $5,509（分项见上表）。</li>
+<li>业务总成本从 2024 年底的半年 $71k 降到 2026 年上半年 $27.5k，降 61%——作者自述该降幅含“零人力成本”（无员工）在内，不是单指换 SaaS 省下的钱，不要把 61% 当作本方法的节省数字。</li>
+<li>作者自述每周只工作约 4 小时，AI 成本约 $117/月（原文称该数字含全部项目，高估了 Parakeet 自身用量）。</li>
+<li>作者自述其 SaaS 自 2021 年 10 月以来经 Stripe 收入 $1,616,235、无员工——这是业务背景，不是智能体的产出。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文未给出逐字提示词；按原文做法可复用的骨架（括号内为变量）：</p>
+<blockquote>
+<p>「这是我过去 6 个月的全部业务支出（供应商、金额、日期）：[粘贴]。对每一笔经常性收费，告诉我它是干什么的、我的用量是否配得上这档套餐、以及一个更便宜的替代方案：免费档、能自托管的开源工具，或一段小程序能替代的功能。给出每项的年化节省和切换难度（易/中/难）。标出切换会危及客户数据或可用性的项目。不要取消或改动任何东西。」</p>
+</blockquote>
+<blockquote>
+<p>（审查完后逐项执行）「先只换[某一项]：把 [旧工具] 换成 [新方案]，旧工具先留着跑，等新方案能用了再取消。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>国内可复用的部分是同一套流程：导出 6 个月对公/个人经营账单，让智能体逐行审、逐项给替代方案、一次只换一项、旧工具先留着。</li>
+<li>替代品要按国内实际找：Auth0 这类国外身份服务在国内本就少用；重点看国内在付的会员、云服务、营销工具、API 订阅（如短信、地图、内容接口）有没有免费档或开源替代。</li>
+<li>作者用的 Better Auth / Libredesk / GlitchTip 均为开源自托管方案，需要你自己有一台服务器并愿意维护更新、备份与安全；只换你愿意自己照看的工具。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>AI 成本 $117/月，超过 $50/月</strong>：原文数字含作者全部项目，高估了单个业务用量；你自己的 AI 账单要单独算，不要默认也是这个数。</li>
+<li><strong>61% 不能当作本方法的节省</strong>：总成本下降含裁掉全部人力成本；干净的节省数字是分项表里的 $5,509/年。</li>
+<li><strong>自托管的代价</strong>：省下订阅费的同时，你要自己负责更新、备份与安全；原文也提醒只换你准备好照看的工具。</li>
+<li><strong>模型未点名</strong>：原文未说明用的是哪个模型，复现时按自己的工具选；迁移的每一步都要人工确认，作者原文明确“花钱或对外发消息的操作都要等我”。</li>
+<li><strong>作者引流披露</strong>：文末作者称可为其他团队搭建同样的系统并附联系方式（studiocorsair.com）；本文数字与方法来自作者原文，该服务本身未经本站验证。</li>
+<li><strong>个案口径</strong>：全部数字为作者自述，未经第三方审计；$5,509 为年化节省，不是已入账现金。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://strangenewworld.net/ai-runs-my-business/</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
