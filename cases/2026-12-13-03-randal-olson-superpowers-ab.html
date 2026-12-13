@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体装插件前先做对照：42 个 issue 强模型装了反而更差，解题率 65.5%→54.8%（仅测试） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 74 · 状态：仅测试/失败结果（作者自述，未经审计；成本为估算非实付）</div><h1>让智能体装插件前先做对照：42 个 issue 强模型装了反而更差，解题率 65.5%→54.8%（仅测试）</h1><div class="meta">作者/出处：Randal S. Olson<br>原文：<a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/" rel="nofollow noopener">https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/</a><br>日期：2026-12-12 · 工具：Codex、 Superpowers<br>成本：作者实验总成本原文未给出；Sol 中位估算 token 成本 $0.75→$2.19/issue（估算非实付）；读者小对照用现有订阅 · 耗时：作者全量 42×3×2 次运行耗时未给出；读者用自家 3–5 个 issue 做装/卸对照约半天内（编辑估算）</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（前沿实验位，失败结果）</li>
+<li>结果：42 个真实 issue × 3 模型装/卸 Superpowers 对照，Sol 解题率 65.5%→54.8%、Terra 56.0%→53.6%、Luna 27.4%→34.5%（仅测试，作者自述）</li>
+<li>状态：仅测试/失败结果（作者自述，未经审计；成本为估算非实付）</li>
+<li>成本：实验总成本未给出</li>
+<li>耗时：全量未给出；读者缩小版半天内</li>
+<li>工具：Codex + Superpowers 插件</li>
+<li>披露：作者站内简介自述为 OpenAI Applied AI Engineer，被测宿主 Codex 与 Sol/Terra/Luna 均为 OpenAI 侧，插件为第三方</li>
+</ul>
+<h2>一句话</h2>
+<p>热门流程插件（强制先写规格、计划、测试、评审）不一定让强模型更好——装之前，先在自家 issue 上做一次装/卸对照，用解题率和成本说话。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>选题：30 个 Longtail-SWE hard split issue（冷门语言、强智能体有时解有时不解）+ 12 个 SWE-bench-Live 的 Python/TypeScript/Go issue，共 42 个。</li>
+<li>对照：全部在 Codex 里跑 Sol、Terra、Luna 三模型，每模型装/卸 Superpowers 各一轮；补丁须通过全部必检项才算解出。</li>
+<li>公开 benchmark repo（结果、方法、重跑说明），原文链出。</li>
+<li>作者的动作结论：新模型出来后重测自家指令/技能；指令写「要什么/什么是好」，而非「怎么做」。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>解题率（pooled，仅测试，作者自述）：Sol 65.5%→54.8%（装插件后）、Terra 56.0%→53.6%、Luna 27.4%→34.5%——弱模型装了反而更好。</li>
+<li>成本：Sol 中位估算 token 成本 $0.75→$2.19/issue（约 2.9 倍，估算非实付）；三模型中位运行时与中位估算成本装插件后全升（运行时中位分钟数原文文本未给出）。</li>
+<li>作者自承局限：未逐个测插件内每一步，不能指认哪一步拖慢/拉低；「强模型已被指令教做它自己会决定的事」是作者猜测（原文 &quot;My best guess&quot;）。</li>
+<li>旁证（转述）：原文引 Anthropic 称新模型删掉 80%+ Claude Code 系统提示而编码评测无可测损失。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文无读者提示词；以下为结构还原，变量用 [方括号] 标出：</p>
+<blockquote>
+<p>「选 [3–5 个自家已解或待解 issue]，同一模型 [模型档位]、同一任务描述，分别在 [装插件/技能包名] 与 [卸下] 两种配置下各跑一轮。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「每轮记录：是否通过 [验收命令]、墙钟时间、token 用量与估算成本。汇总成表：解题率、时间、成本三列装/卸对照。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「若强模型装插件不升反降，把流程类指令改写成目标+验收标准，再重测一轮。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>中文编码智能体、国产模型同样适用：技能包/规则文件越攒越厚时，先 A/B 再决定留不留。</li>
+<li>非编程场景同理：写作、调研类「流程提示词」也可以用同一批任务装/卸对照，别凭感觉留。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>失败结果，不是省钱案例</strong>：没有金额到账；标题数字必须同屏带「仅测试」。</li>
+<li><strong>单作者、单宿主</strong>：只测 Codex，未测 Claude Code；42 issue 小样本，Terra/Luna 差异确定性低；无置信区间。</li>
+<li><strong>利益背景须披露</strong>：作者为 OpenAI Applied AI Engineer（自述），被测模型同侧、插件为第三方。</li>
+<li><strong>成本估算非实付</strong>：$0.75→$2.19 为 token 估算；实验总成本未给出，读者不要照 252 次运行规模复现。</li>
+<li><strong>不能外推</strong>：结论不是「所有流程插件有害」——弱模型 Luna 装了更好。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
