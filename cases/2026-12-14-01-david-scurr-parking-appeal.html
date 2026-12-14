@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体帮你申诉停车收费：£100 私人停车费，独立申诉里运营商认输免缴（作者自述） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">生活办事 · 评分 76 · 状态：已实现（作者自述，未经审计）</div><h1>让智能体帮你申诉停车收费：£100 私人停车费，独立申诉里运营商认输免缴（作者自述）</h1><div class="meta">作者/出处：David Scurr<br>原文：<a href="https://medium.com/@david_scurr/lo-fi-ai-11-using-an-ai-agent-to-appeal-a-parking-fine-2882bbd9d1a3" rel="nofollow noopener">https://medium.com/@david_scurr/lo-fi-ai-11-using-an-ai-agent-to-appeal-a-parking-fine-2882bbd9d1a3</a><br>日期：2026-12-09 · 工具：ChatGPT agent mode<br>成本：ChatGPT Plus £18/月（作者明示） · 耗时：设置约 30 分钟，全程约 2 周（作者数字）</div><h2>速览卡</h2>
+<ul>
+<li>分类：生活办事（已验证有结果位）</li>
+<li>结果：£100 私人停车收费经独立申诉机构 IAS 程序后，门户显示「Operator conceded」，£100 已免缴（已实现，作者自述）</li>
+<li>状态：已实现（作者自述，未经审计）；是运营商在独立申诉中认输，不是法院判决</li>
+<li>成本：ChatGPT Plus £18/月</li>
+<li>耗时：设置约 30 分钟，全程 2 周</li>
+<li>工具：ChatGPT agent mode + 专用邮箱 + 空 Google Drive</li>
+</ul>
+<h2>一句话</h2>
+<p>停车收费申诉被模板驳回后，先给智能体建一个隔离沙盒，再分四阶段放权：咨询法规、评估证据、起草往来邮件、赶在截止前填申诉表——每封邮件和最终提交都由本人检查。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>建沙盒：专用邮箱只装争议往来；只连接该邮箱和一个全新空 Google Drive（放照片、信件、证据）；申诉网站用专用用户名加独一无二的密码，不给个人邮箱和个人 Drive 权限。</li>
+<li>阶段一咨询：让智能体查相关法规、选项和申诉流程。</li>
+<li>阶段二评估：让智能体审证据，指出论证缺口（本案背景：限制刚改、标识难读，发现后已移至许可车位；同地大量访客中招，作者称已上 BBC 地区新闻）。</li>
+<li>阶段三往来：智能体起草每封邮件包括催办信，作者逐封检查后自己发送。</li>
+<li>阶段四申诉：截止日晚作者在火车和酒店，智能体提醒截止、登录 IAS 填表，作者检查后自己提交。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>一周后 IAS 门户显示「Operator conceded」，£100 已免缴（状态：已实现，作者自述，未经独立审计；文内附成功截图说明）。</li>
+<li>一周后停车公司暂停执法并复核做法（状态：作者转述 BBC）。</li>
+<li>口径守则：个案标识争议背景强，不保证复制结果；本稿不把 £100 写成普遍可得的节省。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原文未给出提示词原文，以下为按四阶段做法还原的结构（非原文）：</p>
+<blockquote>
+<p>「这是争议的全部材料（只在这个专用邮箱和文件夹里）。先告诉我：适用什么规则、有哪些申诉路径、各自时限，不要先写信。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「审我的证据清单，指出论证缺口和对方最可能的反驳，按重要性排序。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「起草下一封邮件，目标是 [具体诉求]，只用材料里有的事实；我检查后再发。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>「申诉表逐项填好给我看，提交按钮我自己按。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>国内对应场景：停车场收费争议、物业费争议、消费投诉——先隔离材料（专用文件夹），再让智能体查规则、找证据缺口、起草投诉信，本人提交。</li>
+<li>12315、平台客服申诉同样适用四阶段，只是机构和时限不同。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>凭据风险</strong>：给智能体登录凭据和邮箱权限，作者用专用账号、唯一密码、最小数据缓解；不要把主邮箱和个人云盘交出去。</li>
+<li><strong>人工闸门不能省</strong>：每封邮件和最终提交作者都亲自检查发送；智能体填错表、错过时限的后果由本人承担。</li>
+<li><strong>结果非典型</strong>：本案标识争议背景强、已有媒体报道；普通违停申诉成功率不能由此推断。</li>
+<li>各地申诉机构与时限不同，先查清再动手。</li>
+<li>披露：文末为其 Lo-Fi AI 系列引流，无售卖提示词或课程。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>https://medium.com/@david_scurr/lo-fi-ai-11-using-an-ai-agent-to-appeal-a-parking-fine-2882bbd9d1a3</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
