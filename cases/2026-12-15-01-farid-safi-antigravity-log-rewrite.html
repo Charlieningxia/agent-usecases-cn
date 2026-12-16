@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体在后台跑任务前先查版本：日志整文件重写 287 GB（已实现，失败结果，多源复现） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 71 · 状态：已实现（失败结果，多源复现；桌面版与 CLI 1.5.31 均已修复，更新后须重启进程，见风险段；2026-12-16 复核更新）</div><h1>让智能体在后台跑任务前先查版本：日志整文件重写 287 GB（已实现，失败结果，多源复现）</h1><div class="meta">作者/出处：Farid Safi<br>原文：<a href="https://github.com/google-antigravity/antigravity-cli/issues/1641" rel="nofollow noopener">https://github.com/google-antigravity/antigravity-cli/issues/1641</a><br>日期：2026-11-18（首报；2026-12-13 至 12-15 多人复现与修复更新） · 工具：Antigravity<br>成本：工具订阅成本原帖未给出；代价是硬盘写入量（见结果） · 耗时：查版本+升级约 10 分钟（编辑注，非原帖数字）</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（前沿实验/失败账本位，未验证正结果——本篇是风险警示，不是省钱案例）</li>
+<li>结果：25 MB 日志文件在约 3.5 小时内被整文件重写、累计写入 287 GB（作者自述测量，多人三平台复现）</li>
+<li>状态：已实现（失败结果）；桌面版 2.40.1/2.41.1 与 CLI 1.5.31 均已改增量追加（2026-12-16 复核），更新后必须重启进程</li>
+<li>成本：原帖未给出</li>
+<li>耗时：自查约 10 分钟（编辑注）</li>
+<li>工具：Antigravity（桌面版/CLI）</li>
+</ul>
+<h2>一句话</h2>
+<p>智能体在后台长时间跑任务时，日志写入方式若是「每加一行重写整文件」，硬盘写入量会被放大上万倍——这篇把实测数字、复现范围和当前修复状态记成一本账，供同类工具用户自查。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>作者 Farid Safi 在 GitHub issue #1641 首报：Antigravity 的日志文件约 25 MB，却在约 3.5 小时内累计写入 287 GB（作者自述测量）。</li>
+<li>2026-12-13/14 多名报告者在三个平台复现同类放大：40 字节→2.78 MB 写（约 70,000×）、350 KB→8,588 KB（约 24.5×）、48 字节→15.94 MiB，并有设备级 NVMe 写入计数佐证。</li>
+<li>修复进展（2026-12-16 复核更正）：桌面版 2.40.1（2026-12-14）/2.41.1（2026-12-15）与 CLI 1.5.31（2026-12-15）均已改增量追加。原「CLI 1.5.31 仍复现」报告已被报告者更正：当时内存中跑的仍是 1.5.30（自动更新换了磁盘二进制、旧进程未重启）；全新 1.5.31 进程重测 0/3 次 O_TRUNC、每 tick 物理写 4,096–20,480 B（旧 2,101,248 B）。issue #1641 仍 open，官方未关单。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>287 GB / 25 MB / 约 3.5 小时（状态：已实现失败结果，作者自述测量，多源复现）。</li>
+<li>放大倍数示例 24.5×–70,000×（状态：各报告者自述测量）。</li>
+<li>修复状态（2026-12-16 复核）：桌面版与 CLI 1.5.31 均已修，更新后必须重启进程（旧进程继续跑是误报根源）；#2579 标题的未修说法已被 #1641 更正推翻，不得引作未修证据；#1641 仍 open。已消耗的 SSD 写入不可恢复。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖无提示词；以下为自查指令结构还原（编辑注），变量用 [方括号] 标出：</p>
+<blockquote>
+<p>「检查 [智能体工具] 的日志目录：列出每个日志文件的大小、最近修改时间；我跑一个 [时长] 的后台任务后，再测一次同一目录的累计写入量。完成标准：给出写入放大倍数（累计写入÷日志文件大小），超过 [阈值] 就提醒我停任务并查版本。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>不限于 Antigravity：任何「后台长跑+本地日志」的智能体工具（桌面端、CLI、本地模型服务）都适用同一自查——先看日志文件大小与写入量之比，再决定是否让它无人值守过夜跑。</li>
+<li>SSD 写入寿命是真金白银：写入放大长期不处理，等于提前消耗硬盘寿命。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>失败账本口径</strong>：本篇无省钱/省时正结果，价值在风险警示；不得与正结果案例混排成「已验证有结果」。</li>
+<li><strong>修复状态会变</strong>：2026-12-16 复核为桌面+CLI 均已修、更新后须重启；发布与引用时必须带日期复核，不得写成「未修复」。</li>
+<li><strong>成本未给出</strong>：工具订阅成本原帖未给出，不得编造。</li>
+<li>读者动作：查版本、升级并重启进程；长任务仍建议限制日志量。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>GitHub issue #1641（Farid Safi 首报，2026-11-18）：https://github.com/google-antigravity/antigravity-cli/issues/1641</li>
+<li>issue #2579（2026-12-15，其未修标题已被 #1641 更正推翻）：https://github.com/google-antigravity/antigravity-cli/issues/2579</li>
+<li>作者主页（实名核实）：https://github.com/FaridSafi</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

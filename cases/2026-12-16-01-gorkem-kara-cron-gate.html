@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体定时任务先过一道不用模型的闸门：25 天空转唤醒 1,121 次、约占 8% 用量（作者自述，日志实测） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 71 · 状态：已实现（失败结果，作者自述、未经审计；修复已上线，总用量未降，见结果段）</div><h1>让智能体定时任务先过一道不用模型的闸门：25 天空转唤醒 1,121 次、约占 8% 用量（作者自述，日志实测）</h1><div class="meta">作者/出处：Gorkem Kara<br>原文：<a href="https://gorkemkara.medium.com/my-claude-code-cron-job-woke-up-1-121-times-mostly-to-do-nothing-2b7bb2942aa9" rel="nofollow noopener">https://gorkemkara.medium.com/my-claude-code-cron-job-woke-up-1-121-times-mostly-to-do-nothing-2b7bb2942aa9</a><br>日期：2026-12-15 · 工具：Claude Code、 Python<br>成本：Claude 计划费原帖未给出；gate 为单文件 Python 脚本，无额外工具费（编辑注） · 耗时：统计脚本+gate 脚本一天内可上手（编辑注，非原帖数字）</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（前沿实验/失败账本位，未验证正结果——本篇是浪费审计+修复，不是省钱案例）</li>
+<li>结果：每 15 分钟查一次「死任务」的定时任务 25 天唤醒 1,121 次多为空转，占约 8% 用量（作者自述，源自本人 session 日志实测）</li>
+<li>状态：已实现（失败结果）；修复 gate 已上线并回放验证无漏报（作者自述），但总用量没有下降（作者自述）</li>
+<li>成本：Claude 计划费未给出</li>
+<li>耗时：一天内可上手（编辑注）</li>
+<li>工具：Claude Code + Python</li>
+</ul>
+<h2>一句话</h2>
+<p>智能体定时任务每次唤醒都要先加载系统提示、工具定义和记忆索引——多数时候没活时，这笔固定开销就是纯浪费；先用一段不用模型的脚本判断「有没有活」，没活就根本不启动模型。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>作者 Gorkem Kara 统计了 2026-11-16 至 12-10 的 session 日志：总用量约 2,975M 加权单位（作者按 API 价格比自创权重，非 Anthropic 官方口径，原文声明为粗估）；其中每 15 分钟查一次的空转任务占 244M、共 1,121 个 session，约占 8%（作者自述，未经审计）。</li>
+<li>单次空转中位 7 轮、上下文约 117,000 tokens；新 session 第一步约 96,000 tokens（系统提示+工具定义+CLAUDE.md+记忆索引+技能清单先加载，作者自述）。</li>
+<li>修复：写 Python gate 脚本先查队列文件与时间，输出 RESULT: WORK / NOTHING；脚本异常时默认报 WORK（宁可多花 token，不可静默漏任务）。</li>
+<li>上线前用 4 天历史 121 条真实任务回放，全部判为 WORK、无漏报（作者自述）。</li>
+<li>另一有效改动：auto compaction 设为 200,000，长 session 上限由约 966,000 降至约 170,000 tokens（近 4 天抽查，作者自述）。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>1,121 次唤醒 / 约 8% 用量（状态：已实现浪费，作者自述日志实测，加权单位为自创口径，不等于账单金额）。</li>
+<li>gate 回放 121 条无漏报（状态：作者自述）。</li>
+<li>诚实负结果：总用量没有下降（作者新开了更多任务）；队列任务空转轮次 17→9 仅测 1 次，原文明确「don&#x27;t quote me on it」，不得引用为节省数字。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖给出两段代码（jsonl 统计脚本与 gate 脚本）；以下为结构还原，变量用 [方括号] 标出：</p>
+<blockquote>
+<p>「先运行 [gate 脚本] 检查 [队列文件/时钟条件]。输出 NOTHING 时只回一行并结束，不做任何其他事；输出 WORK 时再处理 [任务]。脚本报错时按 WORK 处理。」</p>
+</blockquote>
+<p>&gt;</p>
+<blockquote>
+<p>或在 plain cron 里把 gate 放在 <code>claude -p</code> 之前：没活时模型根本不启动。</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>不限于 Claude Code：任何「定时唤醒+每次加载大上下文」的智能体任务（晨报、巡检、盯价）都适用——先用脚本查「有没有新数据/到没到时间」，没活不唤醒。</li>
+<li>先审计再优化：先统计各定时任务的唤醒次数与用量占比，占比高又多数空转的先加闸门。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>失败账本口径</strong>：本篇无省钱正结果，总用量未降为作者自述；不得写成「省了 8%」。</li>
+<li><strong>口径自创</strong>：加权单位按 API 价格比粗估，非官方账单；8% 是用量占比，不是金额。</li>
+<li><strong>闸门只对「多数没活」有效</strong>：作者自己的 supervisor 任务 47 次全判 WORK，闸门形同虚设；漏报风险靠异常默认 WORK 与历史回放兜底，读者须自测。</li>
+<li><strong>成本未给出</strong>：Claude 计划费原帖未给出，不得编造。文末披露文章由 AI 辅助起草、代码发布前已运行。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>Medium 原文（Gorkem Kara，2026-12-15）：https://gorkemkara.medium.com/my-claude-code-cron-job-woke-up-1-121-times-mostly-to-do-nothing-2b7bb2942aa9</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
