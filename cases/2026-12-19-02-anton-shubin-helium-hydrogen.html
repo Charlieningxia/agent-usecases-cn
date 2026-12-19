@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让新模型先在自家 10 个真实 issue 上考试再换默认：便宜 15.3%、快 36.6%，但两道安全题全输（仅测试，未验证） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 72 · 状态：仅测试未验证（10 题单次运行，p=0.18；成本为 API 标价折算，作者明说未见发票，非已节省）</div><h1>让新模型先在自家 10 个真实 issue 上考试再换默认：便宜 15.3%、快 36.6%，但两道安全题全输（仅测试，未验证）</h1><div class="meta">作者/出处：Anton Shubin<br>原文：<a href="https://dev.to/anton_shubin_f26b3cb5a572/gemini-helium-vs-hydrogen-on-10-real-github-issues-faster-cheaper-one-bad-guess-3n3" rel="nofollow noopener">https://dev.to/anton_shubin_f26b3cb5a572/gemini-helium-vs-hydrogen-on-10-real-github-issues-faster-cheaper-one-bad-guess-3n3</a><br>日期：2026-12-19 · 工具：Gemini Helium、 Gemini 4 Hydrogen、 Antigravity 1.6.0、 Claude Opus 5.5、 GPT-6.3 Astra<br>成本：两模型 API 同价 $1.50/$7.50 每百万 token（输入/输出）；本测折算 $5.92 vs $6.99（标价折算，未见发票）；订阅档位成本未给出 · 耗时：有自有仓库与 issue 清单者，一晚可跑完同类对照（作者自述发布当晚完成）</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（前沿实验，标注未验证）</li>
+<li>结果：10 个真实 issue 对照，新模型 Helium 胜 15:5 票、成本 −15.3%（$5.92 vs $6.99）、时长 −36.6%（状态：仅测试未验证，p=0.18，成本为标价折算非实付）</li>
+<li>状态：两道安全题全输，其中一题猜错 gh flag、险些让密钥扫描漏检</li>
+<li>成本：API 标价折算共约 $12.91（两边合计，作者自述未见发票）</li>
+<li>耗时：一晚（作者自述）</li>
+<li>工具：Antigravity 1.6.0 + 双盲裁判（Claude Opus 5.5、GPT-6.3 Astra，均非 Google）</li>
+</ul>
+<h2>一句话</h2>
+<p>厂商发布数字别直接信，也别直接换默认：拿自家仓库 10 个真实 issue、同一份 brief、离线副本、双盲裁判跑一晚，作者测出新模型确实更便宜更快——但安全活儿一题没赢，于是只换一半默认。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>同题同卷：9 个自有仓库 10 个开放 issue，medium effort、离线副本、逐字相同的 brief、每轮 20 分钟上限（作者做法）。</li>
+<li>验收先行：补丁须过仓库自带检查，且新测试在回滚生产改动后必须失败（防假测试）；两裁判都过才算过，最多三轮（作者做法）。</li>
+<li>双盲比稿：剥掉文件头与哈希、改名 Candidate A/B，两位非 Google 裁判比第一轮补丁（作者做法；理由是其上一测发现同厂商裁判给自家模型打分偏高）。</li>
+<li>按结果分工：Helium 改为默认实现者；安全活留在 reviewer 级模型；新增硬规则——实现者用任何 CLI flag/库 API 前必须查 --help 或源码（作者自述已落地）。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>总账：胜 15:5 票、成本 $5.92 vs $6.99（−15.3%）、时长 4,180s vs 6,593s（−36.6%）（状态：仅测试未验证，单次运行 p=0.18；成本标价折算，作者明说未见发票，不得写成已节省）。</li>
+<li>与厂商口径对照：输出 token −27.7%（厂商称 &gt;40%）、重复读文件 −30.0%（厂商称 −54%）、成本 −15.3%（厂商称 −20%~30%）——方向一致、幅度都更小，且档位不同（作者 medium，厂商部分为默认/xhigh，作者自述）。</li>
+<li>负结果：两道安全题全输；一题把不带值的 --remove-milestone 猜成带值 flag，结果 -F .env 被误读、密钥扫描漏检（裁判原话大意）；作者指出旧模型在 12-15 的运行里犯过同一个猜 flag 错误——这是两个模型共同的毛病。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖未给出 brief 原文；以下为按其步骤反推的指令结构（结构还原，非原文）：</p>
+<blockquote>
+<p>「换默认模型前，先在我 [9] 个仓库挑 [10] 个真实开放 issue 做同题对照：离线副本、同一 brief、同一 effort、每题限时 [20] 分钟；补丁须过仓库检查且新测试回滚后必须失败；两位异厂商裁判剥名双盲比稿。给我逐题成本/时长/胜负表和总账，安全题单独列——总账赢了但安全题输了，就只换非安全默认。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>任何「新模型发布、要不要换默认」的时刻都适用：题库用自己的真实任务，不用厂商基准；裁判避开被测厂商；安全/涉钱任务单独看胜负，不被总账平均掉。</li>
+<li>「用 flag/API 前先查 --help」这条可直接写进任何编码智能体的规则文件，零成本。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>样本小</strong>：10 题、各跑一次，p=0.18，作者自承是强提示不是证明；只测 medium effort。</li>
+<li><strong>成本非实付</strong>：token 来自工具日志、按标价折算，作者明说未见发票；−15.3% 不得写成已节省。</li>
+<li><strong>裁判是 AI</strong>：双盲+异厂商降低了偏袒，但裁判评分不等于生产可用性；严格口径下两模型都是 7/10 题最终过关（作者自述）。</li>
+<li><strong>作者身份披露</strong>：作者在文末推广自家团队 AI 开发流程服务；本条为自有仓库实测、负结果完整保留，发布时须保留披露。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>作者原文（Anton Shubin，dev.to，2026-12-19；首发于其个人站）：https://dev.to/anton_shubin_f26b3cb5a572/gemini-helium-vs-hydrogen-on-10-real-github-issues-faster-cheaper-one-bad-guess-3n3</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

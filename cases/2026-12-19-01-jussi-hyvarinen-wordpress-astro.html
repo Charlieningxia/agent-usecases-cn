@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体把网站从 WordPress 搬到 Astro：一天建成、2,386 项重定向检查 0 失败（作者自述测量，托管节省尚未发生） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 73 · 状态：已实现（新站已上线，作者自述测量）；托管费 €215.76/年节省尚未实际发生（旧主机付至 2027-04）</div><h1>让智能体把网站从 WordPress 搬到 Astro：一天建成、2,386 项重定向检查 0 失败（作者自述测量，托管节省尚未发生）</h1><div class="meta">作者/出处：Jussi Hyvarinen<br>原文：<a href="https://medium.com/@jussi-hyvarinen/i-left-wordpress-for-astro-with-claude-code-then-i-turned-the-move-into-a-product-d977e6f6971c" rel="nofollow noopener">https://medium.com/@jussi-hyvarinen/i-left-wordpress-for-astro-with-claude-code-then-i-turned-the-move-into-a-product-d977e6f6971c</a><br>日期：2026-12-16 · 工具：Claude Code、 Astro、 Search Console API<br>成本：⚠️ Claude Max €90/月（&gt;$50/月，作者自述，且用于全部工作非仅此事）；作者自家 EjectWP 一次性授权价格未给出，本篇不作工具推荐 · 耗时：作者自述 5 天决策 + 1 天建成 + 次日切换；读者照做须预留决策时间，非 30 分钟快赢</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（已验证有结果）</li>
+<li>结果：2026-11-24 一天建成新站、91 commits，保留 78 篇+10 页；2026-12-10 重定向测试 2,386 项 0 失败；Lighthouse 性能 54–60→99–100（状态：已实现，作者自述测量，非第三方审计）</li>
+<li>状态：新站已上线；托管 €215.76/年续费已关但旧主机付至 2027-04、Thrive 付至 2028-04，节省尚未实际发生；搜索流量最早 2027-01-20 才能比，未给出</li>
+<li>成本：⚠️ Claude Max €90/月（&gt;$50/月，作者自述）</li>
+<li>耗时：5 天决策 + 1 天建成（作者自述）</li>
+<li>工具：Claude Code + Astro + Search Console 数据</li>
+</ul>
+<h2>一句话</h2>
+<p>搬站最值钱的不是转换器，而是两道检查：用 16 个月搜索数据决定每个旧地址留不留，再逐字比对新旧页面——作者靠检查揪出 13 篇 API 返回空文的隐患，肉眼看页面根本发现不了。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>先决策、后转换：让 Claude Code 读 16 个月 Search Console 数据，302 个已发布地址逐行列点击/曝光/外链/建议与理由，作者逐行写自己的决定且以自己的为准；最终保留 78 篇+10 页（占约 72% 点击），其余给最近似重定向或 410，不全扔首页（作者做法）。</li>
+<li>一天建成：2026-11-24 7:56 首个 commit，10:51 保留文章全部入站，11:04 重定向+每旧地址一条测试，全天 91 commits；次日下午切域名（作者自述）。</li>
+<li>逐字比对：让智能体写脚本比对每个新页面与线上旧页的词序、标题层级、链接、图片、title 与 meta；74/78 篇逐字一致，另 4 篇仅差作者主动删掉的框（作者自述）。</li>
+<li>切换前测旧站、切换后干净浏览器测新站：Lighthouse 同法测同 4 页；干净浏览器查出预览环境没有的 cookie（Cloudflare 设置残留，作者自述）。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>隐患账：13/234 篇文章 WordPress API 返回空文（线上页面正常，只读 API 的工具会无报错丢文）；153 张图无真实 alt 文本；芬兰语文章全被标成英文（状态：作者自述检查结果）。</li>
+<li>性能账：4 页 Lighthouse 性能 54–60→99–100、主内容可见 4.8–7.0s→1.3–2.1s（状态：作者自述测量，切换前一天测旧站、每页移动端三跑取中位；作者明说部分差距来自删掉 Tag Manager/像素/弹窗，100 分不证明一切无误）。</li>
+<li>钱账：托管续费 €215.76/年已关（状态：节省尚未实际发生，旧主机付至 2027-04）；搜索流量结果未给出，作者承诺 2027-01 公布八周数据、好坏都发。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖未给出提示词原文；以下为按其步骤反推的指令结构（结构还原，非原文）：</p>
+<blockquote>
+<p>「搬站前先别转换。读我 [16] 个月 Search Console 数据，[全部旧地址] 逐行列点击/曝光/外链和保留/重定向/410 建议及理由，等我逐行拍板。建成后写脚本逐字比对每个新页面与线上旧页（词序/标题/链接/图片/title/meta），并给每个旧地址写一条重定向测试；切换前先测旧站基线，切换后在干净浏览器复测。差异清单给我，不要只报『完成』。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>不限于 WordPress→Astro：公众号/博客/小站换平台、换域名、改 URL 结构都适用——先用自己后台的流量数据决定留什么，再逐字比对+全量重定向测试，最后留一条可回滚的路（作者旧主机未到期，回滚只改一条 DNS）。</li>
+<li>作者明说的反例：跑 WooCommerce、会员区或多人用后台编辑器的站，不要搬静态站。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>成本门槛</strong>：⚠️ Claude Max €90/月（&gt;$50/月）；作者用它做全部工作，只为搬一次站订阅不划算。</li>
+<li><strong>节省未发生</strong>：€215.76/年是关掉的续费、不是已落袋；标题摘要不得写成「年省 €215.76」。流量结果未给出，删 200+ 地址的代价要到 2027-01 才知道。</li>
+<li><strong>作者利益披露</strong>：作者把这次搬站做成了自家产品 EjectWP 并在文末推广（自述本人站并非用 EjectWP 搬的）；本篇只拆方法，不推荐该产品，发布时须保留披露。</li>
+<li><strong>工期口径</strong>：「一天建成」前面有 5 天决策；只抄一天会漏掉最值钱的取舍环节。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>作者原文（Jussi Hyvarinen，Medium，2026-12-16）：https://medium.com/@jussi-hyvarinen/i-left-wordpress-for-astro-with-claude-code-then-i-turned-the-move-into-a-product-d977e6f6971c</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>

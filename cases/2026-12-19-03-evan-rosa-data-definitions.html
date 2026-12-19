@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给数据智能体加一页业务定义：店铺指标 0/50 全错变 50/50 全对（仅测试，未验证） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">调研数据 · 评分 71 · 状态：仅测试未验证（单数据集、单模型、单日；作者自承分不清是定义页还是清洗视图起作用）</div><h1>给数据智能体加一页业务定义：店铺指标 0/50 全错变 50/50 全对（仅测试，未验证）</h1><div class="meta">作者/出处：Evan Rosa<br>原文：<a href="https://evanthedatadev.substack.com/p/i-provided-some-real-store-data-to" rel="nofollow noopener">https://evanthedatadev.substack.com/p/i-provided-some-real-store-data-to</a><br>日期：2026-12-15 · 工具：Claude Sonnet 5.5、 DuckDB<br>成本：未给出（Claude API 用量金额原帖未给出） · 耗时：有 SQL 基础者，一天内可照公开代码复现（编辑注，非原帖数字；作者智能体约 150 行代码）</div><h2>速览卡</h2>
+<ul>
+<li>分类：调研数据（前沿实验，标注未验证）</li>
+<li>结果：106 万行真实店铺数据、5 个业务问题各问 10 次：无定义版 0/50 全错，加清洗视图+一页定义后 50/50，留出题亦 50/50（状态：仅测试未验证，代码与答案键公开）</li>
+<li>状态：平均查询 4.3→1.2 次、11s→3s（作者自述）；成本未给出</li>
+<li>成本：未给出</li>
+<li>耗时：复现一天内（编辑注）</li>
+<li>工具：Claude Sonnet 5.5 + DuckDB（只读、限时 15s、限返 50 行）</li>
+</ul>
+<h2>一句话</h2>
+<p>智能体查数查得很勤快，但「什么算订单、什么算退货、运费算不算收入」数据里没有——不先把定义写成一页纸，它会自己猜，而且每次猜得还不一样。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>先写答案键：作者亲手用 SQL 写好 5 个业务问题（收入/订单数/客户数/客单价/退货率）的正确答案，再让智能体答（作者做法）。</li>
+<li>两版对照：v1 只给表结构（列名+类型，教程常见做法）；v2 额外给清洗视图 clean_sales + 一页纯文本定义 data_dictionary.md；同模型同设置，每题问 10 次（作者做法）。</li>
+<li>清洗视图把决定写进数据：去重、剔坏账核销、剔运费/费用/礼券/免费行、保留取消单；每个过滤器带注释说明防什么坑（作者做法）。</li>
+<li>留出验证：另出 5 道新国家/年份/月份题、不改定义页，v2 仍 50/50，v1 只有 18/50（作者自述）。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>错法账：订单 23,039 vs 真值 19,627（多算 17%，把零金额调拨单和纯运费单算成订单）；退货率 6% vs 2.3%（把银行费用和手工调整算成退货）；德国收入多算约 10%（含 £17,983 运费）（状态：作者自述，代码/答案键公开可查）。</li>
+<li>总收入「差点对」是运气：£9,111,106 vs 真值 £9,135,576，三处错误正负相抵；换一轮又答 £9,247,658，同题两答差 £136,552（作者自述）。</li>
+<li>加定义后：业务指标 50/50、留出题 50/50，平均查询 4.3→1.2 次、11s→3s（状态：仅测试未验证；单数据集单模型单日，作者自承分不清定义页与清洗视图谁起作用）。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖未给出定义页全文（在公开仓库）；以下为按其步骤反推的指令结构（结构还原，非原文）：</p>
+<blockquote>
+<p>「回答任何业务数字前，先读这页定义：[订单=含已售商品的单据，零金额/纯运费单不算；收入不含运费/费用/礼券；退货只算客户退回商品，不含银行费用与手工调整]。只查清洗视图 [clean_sales]，每次把执行的 SQL 打出来给我看；定义没覆盖的情况不要猜，停下来问我。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>任何让智能体查自家店铺/财务/运营数据的人都适用：先写一页「什么算什么」+ 一个清洗视图，再让它答题；答案键先亲手算 5 个数，每题多问几次看稳不稳。</li>
+<li>作者的底线可直接搬：看不到 SQL 的数字不信；没人能读懂 SQL，就别把智能体的数字拿去汇报。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>仅测试未验证</strong>：一个公开数据集（Online Retail II，英国礼品批发为主）、一个模型、一天；真实业务多数据源，定义维护成本作者明说很难。</li>
+<li><strong>定义是作者的选择</strong>：运费不计入客单价、礼券不计入收入是作者口径，你的口径可以不同——关键是有人先定下来。</li>
+<li><strong>成本未给出</strong>：API 花费原帖未给出，照做前先给智能体设只读、限时、限行（作者做法：只读连接、查询限 15s、最多返 50 行）。</li>
+<li><strong>作者利益披露</strong>：文末推广自家 OptimaFlo（卖数据清洗+定义服务）；本条代码与答案键公开、局限自述完整，发布时须保留披露。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>作者原文（Evan Rosa，Substack，2026-12-15）：https://evanthedatadev.substack.com/p/i-provided-some-real-store-data-to</li>
+<li>公开代码与答案键：https://github.com/evanrosa/duckdb-ai-agent</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
