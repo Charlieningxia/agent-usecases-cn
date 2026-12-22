@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体先回放再上线省钱路由：30 天会话回放只省 1.3%，第二天关掉（仅测试，未实际节省） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 73 · 状态：仅测试未验证（回放推算，非已节省；作者已关掉路由器）</div><h1>让智能体先回放再上线省钱路由：30 天会话回放只省 1.3%，第二天关掉（仅测试，未实际节省）</h1><div class="meta">作者/出处：Pratik Balar（dev.to: pratikbin；全名经 Product Hunt @pratikbin 主页与 CreateOS About 页核实，原文只署 handle）<br>原文：<a href="https://dev.to/pratikbin/we-built-an-opussonnet-router-for-claude-code-it-would-have-saved-13-4ck3" rel="nofollow noopener">https://dev.to/pratikbin/we-built-an-opussonnet-router-for-claude-code-it-would-have-saved-13-4ck3</a><br>日期：2026-12-16 · 工具：Claude Code、 OpenRouter Decisions API<br>成本：回放测试 $0.17 + 一晚（作者自述）；日常订阅/用量费未给出——注意作者 30 天 Claude Code 提示按标价约 $3,708（回放推算），属重度用量，普通订阅用户账单结构不同 · 耗时：有会话日志与插件开发经验者，一晚可做回放（作者自述一晚完成测试）</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（前沿实验，标注未验证）</li>
+<li>结果：30 天会话回放推算，逐轮路由只省 1.3%（$3,708→$3,660，净 $48），作者第二天关掉（状态：仅测试未验证，非已节省）</li>
+<li>状态：回放推算，作者自述；没有模型真正重跑任务</li>
+<li>成本：回放 $0.17 + 一晚（作者自述）；日常费用未给出</li>
+<li>耗时：一晚回放（作者自述）</li>
+<li>工具：Claude Code 插件 hook + OpenRouter Decisions API 小决策模型</li>
+</ul>
+<h2>一句话</h2>
+<p>「难活用贵模型、简单活用便宜模型」听起来必省钱，但先拿自己 30 天的真实会话回放一遍，$0.17 就能算清这笔账到底成不成立——作者算完发现只省 1.3%，直接关掉。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>做一个 Claude Code 插件 hook：每轮首个请求前，先让小决策模型判断这轮难度，再决定用 Opus 还是 Sonnet（作者做法）。</li>
+<li>判断时带上下文：上一条提示 + 最近 3 条回复的尾部 + 新提示；80 字以内的短提示不调用、保持原档（作者做法）。单看提示时「ok do it」只打 0.16 分，带历史后 0.67 分（作者自述）。</li>
+<li>先回放、不上线：拉出 30 天 2,666 条主会话提示，逐条送决策模型打分，5,332 次决策调用共花 $0.17（作者自述），再按标价算路由前后的账。</li>
+<li>算完关掉：净省只有 1.3%，作者第二天关掉路由器，并给出替代规则（见结果段）。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>回放推算：全 Opus 标价 $3,708，路由后 $3,660，净省 $48、即 1.3%（状态：仅测试未验证，回放推算，非已节省；作者自述）。</li>
+<li>钱漏在哪：送去 Sonnet 的提示省了 $307，但 266 次会话内切模型、每次都要重读缓存，吃掉 $259、即省下金额的 84%（状态：回放推算，作者自述）。简单提示本来就便宜：25.5% 的提示被送去 Sonnet，只占总花费 16.6%（作者自述）。</li>
+<li>风险账：阈值 0.31 时，9.1% 被三位裁判模型标为「难」的提示被误送 Sonnet（状态：裁判模型标签，作者自述；没人真用 Sonnet 重跑验证会不会做错）。</li>
+<li>替代规则（同为回放推算）：每会话只在第一条提示定档、不中途切换，回放省 8.7%、零切换；路由子智能体（空上下文、无缓存可丢）；或选价差更大的模型对——2 倍价差下切换吃掉 84% 的节省（作者自述）。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖未给出决策提示词原文；以下为按其步骤反推的指令结构（结构还原，非原文）：</p>
+<blockquote>
+<p>「上线任何省钱/路由改动前，先回放我最近 [30] 天的真实会话日志：逐条判断 [难度/该用哪档模型]，按标价算出改动前后的总账，并单独列出 [切换/重读/误判] 的损耗。回放净收益低于 [X%] 就不要上线，把账给我看。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>不限于模型路由：任何「听起来省钱」的自动化改动（换便宜模型、加缓存、批量降档），都可先用历史日志回放算净账，再决定上不上线——回放成本远低于上线后慢慢漏钱。</li>
+<li>两个通用教训可直接搬：简单任务本来就便宜，优化它们省不出大钱；中途切换有隐藏成本（缓存重读），要在会话开始时定档，或把便宜活交给空上下文的子智能体。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>未实际节省</strong>：1.3% / $48 是回放推算，路由器已被作者关掉；标题与摘要绝不能写成「省了 $48」。</li>
+<li><strong>样本是一人</strong>：作者自述近 90 天工作约三分之一是 SRE，其余编程与调研；你的会话结构不同，结论可能不同。</li>
+<li><strong>假设未验证</strong>：成本假设两模型 token 量相同；难提示标签来自裁判模型意见，没人真跑 Sonnet 验证失败率（作者自述的局限）。</li>
+<li><strong>用量门槛</strong>：作者 30 天标价约 $3,708 属重度用量；普通订阅用户先算自己的账单结构，别直接套百分比。</li>
+<li><strong>作者身份披露</strong>：Pratik Balar 为 CreateOS 联合创始人/CTO（经其 Product Hunt 主页与公司 About 页核实）；本条为负结果实测、未推销自家产品，但利益关联须在发布时保留。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>作者原文（Pratik Balar，dev.to 署名 pratikbin，2026-12-16）：https://dev.to/pratikbin/we-built-an-opussonnet-router-for-claude-code-it-would-have-saved-13-4ck3</li>
+<li>身份依据：https://www.producthunt.com/@pratikbin/activity ；https://createos.sh/about</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
