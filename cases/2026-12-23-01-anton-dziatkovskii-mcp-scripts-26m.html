@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>让智能体例行任务先查最后运行日：承诺月省 90M token，五周后实算约 26M（作者计算，非账单） · AI 智能体实操用例库</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html">AI 智能体实操用例库</a>
+  <nav><a href="../index.html">案例</a> · <a href="../newsletter-001.html">邮件周刊</a> · <a href="../sponsor.html">赞助</a> · <a href="https://agentusecases-cn.beehiiv.com/subscribe" target="_blank" rel="noopener">免费订阅</a></nav>
+  <p class="tagline">真人真做过的 AI 智能体案例：做法、提示词结构、成本、结果状态，全部链回一手出处。</p>
+</header>
+<main>
+<div class="meta">编程搭建 · 评分 70 · 状态：已实测+作者计算（token 节省为作者计算口径，非账单；美元节省未给出）</div><h1>让智能体例行任务先查最后运行日：承诺月省 90M token，五周后实算约 26M（作者计算，非账单）</h1><div class="meta">作者/出处：Anton Dziatkovskii<br>原文：<a href="https://dev.to/cryptopunk_dz2_bd054446a6/i-moved-four-agent-routines-from-mcp-to-scripts-and-promised-90m-tokens-saved-per-month-five-weeks-32bi" rel="nofollow noopener">https://dev.to/cryptopunk_dz2_bd054446a6/i-moved-four-agent-routines-from-mcp-to-scripts-and-promised-90m-tokens-saved-per-month-five-weeks-32bi</a><br>日期：2026-12-22 · 工具：Claude 智能体（六台机器，作者环境）、 自写测量脚本 mcp_census3.py（公开）<br>成本：订阅档位/月成本未给出；美元数仅单跑牌价示例（浏览器跑 $0.39 vs 脚本跑 $0.25，Sonnet 5.5 API 牌价折算，作者明言非账单） · 耗时：核心动作（查最后运行日、机械活移出模型、调度器只在变化时唤醒）一天内可上手（编辑注）；六台机器环境不可照搬</div><h2>速览卡</h2>
+<ul>
+<li>分类：编程搭建（前沿实验，标注计算口径）</li>
+<li>结果：四个「优化」的例行任务里两个早已停跑；唯一真省的 Luma→日历例行同频对比每跑中位输入 2.02M→0.69M token（−66%，状态：作者实测，基线仅 8 跑）；五周净节省约 26M token，约为承诺 105M 的四分之一（状态：作者计算，非账单）</li>
+<li>状态：已实测+作者计算；美元节省未给出</li>
+<li>成本：订阅档位/月成本未给出</li>
+<li>耗时：核心动作一天内（编辑注）</li>
+<li>工具：Claude 智能体 + 公开测量脚本，汇总数据公开</li>
+</ul>
+<h2>一句话</h2>
+<p>优化智能体例行任务前先查它最后一次运行日期——作者承诺月省 90M token，五周后复测发现四个里两个早停跑了，真省的只有约四分之一。</p>
+<h2>原作者怎么做的</h2>
+<ol>
+<li>盘点：2026-11-17 用脚本数六台机器最近 1,000 个会话的 MCP 调用，得 5,124 个含 MCP 会话；挑出四个纯机械例行（注册邮件入日历、outreach 前读聊天、开浏览器查页面变化等），把机械活从 MCP 改成脚本，估算月省约 90M 输入 token 并承诺复测（作者做法；他自承没记下 141M 怎么变成 90M，是第一个错误）。</li>
+<li>五周后复测：用日历窗口（改前 2026-10-13~11-17、改后 11-18~12-22）解析六台机器 90,300 个会话文件，测量不调用模型、只解析日志（作者做法）。</li>
+<li>独立复核：一个独立智能体以自写代码重算，数字一致到个位；另一个智能体查出文中 8 处不准确，主数字因此修正；第三个模型审逻辑（作者做法）。</li>
+<li>同频对比：Luma→日历例行改前已先从每两小时降到每日一次，只比同为每日一次的窗口，避免把降频的功劳算给脚本（作者做法）。</li>
+</ol>
+<h2>结果</h2>
+<ul>
+<li>Luma→日历：同频每跑中位输入 2.02M→0.69M token，−66%（状态：作者实测；改前基线仅 8 跑、未调整邮件量、结果质量未测）。五周实耗 16.3M，旧均值推算约 46M，差约 30M（状态：作者计算，非测量）。</li>
+<li>DevDay watcher：改后每跑 0.14M→0.28M token，贵一倍（状态：作者实测）；43 次空醒花 7.8M，其中约 3.9M 是改坏多花的；「关掉我」的消息躺了七周、42 次没人看。</li>
+<li>另两个例行分别自 2026-10-25、10-11 起停跑，优化无从节省（状态：作者实测）；它们在首估里占约 60M/141M「节省」的 43%。</li>
+<li>净账：约 30M 减约 4M，约 26M/35 天，约为承诺约 105M 的四分之一（状态：作者计算，数量级口径；首估与复测口径不同、不可精确换算）。</li>
+<li>美元：节省未给出。仅单跑牌价示例——浏览器跑 1.23M token/$0.39 vs 脚本跑 0.28M/$0.25，token 少 77% 钱只少 35%，因缓存写入几乎不变（状态：API 牌价折算，作者明言非账单）。</li>
+<li>插曲：实时会话里脚本几乎不用——Telegram MCP 调用 2,131 次 vs 脚本 109 次；浏览器调用反增至占 MCP 后输入 token 的 56%（状态：作者实测）。</li>
+</ul>
+<h2>提示词结构</h2>
+<p>原帖未给出提示词全文（测量脚本与汇总数据公开）；以下为按其五条经验反推的自查结构（结构还原，非原文）：</p>
+<blockquote>
+<p>「盘点我的智能体例行任务：对每个任务先报最后一次运行日期和近 [35] 天运行次数，停跑的直接列为待关。再用日历窗口（改前 [日期] / 改后 [日期]）同频对比每跑中位输入 token，不用『最近 N 个会话』。纯机械步骤（读邮件/查页面有没有变化）移出模型写成脚本；『有没有变化』的检查放模型外，调度器只在变化时唤醒模型。频率先于内容：先砍运行次数，再优化单跑。任何『关掉我/需人工』消息发到 [我每天看的渠道]。」</p>
+</blockquote>
+<h2>中国读者怎么迁移</h2>
+<ul>
+<li>任何跑定时智能体任务（晨报、监控、自动整理）的人都适用：先查最后运行日和空醒次数，再谈优化；降频往往比改提示词省得多；「查有没有变化」别让模型醒来做，脚本查到变化再唤醒。</li>
+<li>报节省用「计算口径、基线 N 跑」，不报「省了 X 美元」，除非对过实付账单。</li>
+</ul>
+<h2>风险与限制</h2>
+<ul>
+<li><strong>计算非账单</strong>：26M 为作者计算，基线仅 8 跑、因果未证、结果质量（日历事件对不对）未测；美元节省未给出，牌价与订阅实付脱钩。</li>
+<li>作者六台机器、订阅档位/月成本未给出，环境不可照搬；脚本在实时会话中采用率低（约 5% 调用占比）。</li>
+<li>无人值守例行不能自关（作者环境），空醒成本真实存在——给例行任务设到期日和有人看的关停通道。</li>
+</ul>
+<h2>原文链接</h2>
+<ul>
+<li>作者原文（Anton Dziatkovskii，dev.to，2026-12-22）：https://dev.to/cryptopunk_dz2_bd054446a6/i-moved-four-agent-routines-from-mcp-to-scripts-and-promised-90m-tokens-saved-per-month-five-weeks-32bi</li>
+<li>测量脚本与汇总数据：原文内链 mcp_census3.py / summary.json（GitHub，日志本身含私人对话未公开）</li>
+</ul>
+</main>
+<footer>每条案例均标注结果状态与一手出处；自报数字未经审计的会明确写明。发布、发邮件、联系赞助商均经人工确认。</footer>
+</body>
+</html>
